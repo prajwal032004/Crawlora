@@ -1,0 +1,44 @@
+/**
+ * Single source of truth for branding and the public URL. No .env file needed.
+ *
+ * - To rename the product, change `name` (everything — header, metadata, OG image, JSON-LD — follows).
+ * - Once the site is live, put its address in `productionUrl`. Until then, on Vercel the URL is
+ *   detected automatically from Vercel's built-in system variables; locally it is http://localhost:3000.
+ */
+const productionUrl: string = ""; // e.g. "https://crawlora.vercel.app" — set after deployment
+
+function resolveUrl(): string {
+  if (productionUrl) return productionUrl.replace(/\/+$/, "");
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL; // set by Vercel automatically
+  if (vercel) return `https://${vercel}`;
+  return "http://localhost:3000";
+}
+
+export const site = {
+  name: "Crawlora",
+  tagline: "Free AI SEO audit & website checker",
+  headline: "Enter a URL. Understand everything. Fix everything.",
+  description:
+    "Crawlora is a free, open-source SEO audit tool and website checker. Crawl any site to find technical SEO, Open Graph, structured data, Core Web Vitals, accessibility, security and AI-search issues — with fixes and a private local AI assistant. No API keys, no sign-up.",
+  shortDescription: "Free open-source SEO audit, website crawler and AI fix assistant. No API keys, no sign-up.",
+  keywords: [
+    "SEO audit tool",
+    "free SEO checker",
+    "website audit",
+    "technical SEO",
+    "site crawler",
+    "broken link checker",
+    "Open Graph checker",
+    "structured data validator",
+    "schema markup",
+    "Core Web Vitals",
+    "accessibility checker",
+    "AI SEO",
+    "GEO",
+    "llms.txt",
+    "open source SEO",
+  ],
+  url: resolveUrl(),
+  repo: "", // e.g. "https://github.com/you/crawlora" — optional, added to JSON-LD when set
+  locale: "en_US",
+} as const;

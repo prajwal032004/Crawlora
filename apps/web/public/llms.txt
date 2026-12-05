@@ -1,0 +1,14 @@
+# Crawlora
+
+> Crawlora is a free, open-source SEO audit tool and website checker. It crawls a website and reports technical SEO, metadata, Open Graph, image, content, structured data, performance, accessibility, security and AI-search (GEO/AEO) issues, each with evidence, a suggested fix and a verification method. A private local AI assistant explains and fixes issues. No API keys, no sign-up.
+
+## Pages
+- [Home — run an SEO audit](/): enter a URL to crawl and audit a website
+- [Compare competitors](/compare): compare SEO of up to five websites side by side
+
+## Key facts
+- Never fabricates keyword volumes, backlinks, rankings or speed scores; measurements come from Lighthouse, PageSpeed Insights, axe-core and DNS and are labelled with their source.
+- Respects robots.txt, crawl-delay and rate limits.
+- Exports PDF, HTML, CSV, JSON, Markdown and SARIF reports.
+- Also available as a CLI, an MCP server and a GitHub Action for SEO regression checks.
+- MIT licensed.

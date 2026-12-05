@@ -1,0 +1,45 @@
+name: SiteLens SEO audit
+description: Crawl and audit a website for SEO, technical, accessibility, security and AI-search issues. Fails on regressions.
+branding:
+  icon: search
+  color: purple
+inputs:
+  url:
+    description: Website URL to audit
+    required: true
+  max-pages:
+    description: Maximum pages to crawl
+    default: "50"
+  format:
+    description: Output formats (json,csv,md,html,sarif)
+    default: "json,md"
+  out:
+    description: Output directory
+    default: sitelens-report
+  fail-on:
+    description: Fail if findings at or above this severity exist (critical|high|medium|low)
+    default: ""
+  min-score:
+    description: Fail if the overall score is below this value
+    default: ""
+  baseline:
+    description: Path to a previous JSON report to compare against
+    default: ""
+  max-regressions:
+    description: With baseline, fail if more than N new medium+ findings
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - shell: bash
+      run: |
+        ARGS=(audit "${{ inputs.url }}" --max-pages "${{ inputs.max-pages }}" --format "${{ inputs.format }}" --out "${{ inputs.out }}")
+        [ -n "${{ inputs.fail-on }}" ] && ARGS+=(--fail-on "${{ inputs.fail-on }}")
+        [ -n "${{ inputs.min-score }}" ] && ARGS+=(--min-score "${{ inputs.min-score }}")
+        [ -n "${{ inputs.baseline }}" ] && ARGS+=(--baseline "${{ inputs.baseline }}")
+        [ -n "${{ inputs.max-regressions }}" ] && ARGS+=(--max-regressions "${{ inputs.max-regressions }}")
+        npx --yes sitelens@latest "${ARGS[@]}"
+        if ls "${{ inputs.out }}"/*.md >/dev/null 2>&1; then cat "${{ inputs.out }}"/*.md >> "$GITHUB_STEP_SUMMARY"; fi

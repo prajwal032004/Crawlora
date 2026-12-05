@@ -1,0 +1,14 @@
+name: Feature or rule request
+description: Suggest a new check, integration or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed check / behaviour, and an authoritative reference (Google Search Central, MDN, WCAG…)

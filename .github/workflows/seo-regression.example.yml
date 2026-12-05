@@ -1,0 +1,36 @@
+# Example: fail a pull request if the preview deployment regresses SEO.
+# Copy into your own repository as .github/workflows/seo.yml and adapt the URLs.
+name: SEO regression check
+
+on:
+  pull_request:
+
+jobs:
+  sitelens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Baseline: audit production and keep the JSON report
+      - uses: sitelens/sitelens@v0
+        with:
+          url: https://example.com
+          max-pages: 50
+          format: json
+          out: baseline
+
+      # Candidate: audit the preview deployment against the baseline
+      - uses: sitelens/sitelens@v0
+        with:
+          url: https://preview.example.com
+          max-pages: 50
+          baseline: baseline/sitelens-example.com.json
+          max-regressions: 0
+          fail-on: critical
+          format: md,sarif
+          out: report
+
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: report

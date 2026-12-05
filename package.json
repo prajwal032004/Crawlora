@@ -1,0 +1,29 @@
+{
+  "name": "sitelens-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "SiteLens — privacy-first, local-AI website intelligence & SEO audit platform",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @sitelens/core && npm run dev -w @sitelens/web",
+    "build": "npm run build -w @sitelens/core && npm run build -w sitelens && npm run build -w @sitelens/web",
+    "build:core": "npm run build -w @sitelens/core",
+    "build:cli": "npm run build -w @sitelens/core && npm run build -w sitelens",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "npm run lint --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

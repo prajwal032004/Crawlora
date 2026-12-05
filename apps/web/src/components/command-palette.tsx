@@ -4,7 +4,7 @@ import { Dialog } from "radix-ui";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Download, FileText, GitCompare, History, LayoutDashboard, Moon, Play, Search, Settings, Wand2, Bot } from "lucide-react";
+import { ArrowRight, Download, FileText, GitCompare, History, LayoutDashboard, Moon, Play, Search, Settings, Wand2, Lightbulb } from "lucide-react";
 import { auditToJson, coerceStartUrl } from "@sitelens/core";
 import { useAudit } from "@/lib/store";
 import { useStartAudit } from "@/lib/use-run";
@@ -86,7 +86,7 @@ export function CommandPalette() {
                   <History className="h-4 w-4 text-muted" /> Audit history
                 </Command.Item>
                 <Command.Item onSelect={() => go(() => router.push("/settings"))} className={item}>
-                  <Settings className="h-4 w-4 text-muted" /> Settings — engine & local AI
+                  <Settings className="h-4 w-4 text-muted" /> Settings — engine, limits & PageSpeed key
                 </Command.Item>
                 <Command.Item onSelect={() => go(() => setTheme(resolvedTheme === "dark" ? "light" : "dark"))} className={item}>
                   <Moon className="h-4 w-4 text-muted" /> Toggle theme
@@ -97,7 +97,7 @@ export function CommandPalette() {
                   {[
                     ["issues", "Open issues", FileText],
                     ["fixes", "Generate fixes", Wand2],
-                    ["copilot", "Ask the AI Copilot", Bot],
+                    ["insights", "Website insights & action plan", Lightbulb],
                   ].map(([t, label, Icon]) => {
                     const I = Icon as typeof FileText;
                     return (

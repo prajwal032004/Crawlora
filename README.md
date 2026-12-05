@@ -2,21 +2,21 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
     <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.png">
-    <img alt="Crawlora — Enter a URL. Understand everything. Fix everything. Open-source SEO audit & website intelligence with a private, local AI copilot." src=".github/assets/banner-dark.png" width="100%">
+    <img alt="Crawlora — Enter a URL. Understand everything. Fix everything. Open-source SEO audit & website intelligence with a prioritised action plan." src=".github/assets/banner-dark.png" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-8b5cf6?style=flat-square"></a>
   <img alt="Zero API keys" src="https://img.shields.io/badge/API%20keys-zero-06b6d4?style=flat-square">
-  <img alt="Local AI" src="https://img.shields.io/badge/AI-local%20%C2%B7%20WebGPU%20%C2%B7%20Ollama-10b981?style=flat-square">
+  <img alt="No account" src="https://img.shields.io/badge/account-not%20needed-10b981?style=flat-square">
   <img alt="Node 20.9+" src="https://img.shields.io/badge/node-%E2%89%A520.9-f59e0b?style=flat-square">
   <img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-ec4899?style=flat-square">
 </p>
 
 # Crawlora
 
-**Crawlora** is a free, open-source, privacy-first SEO audit tool and website intelligence platform. A deterministic audit engine crawls a site and finds technical SEO, metadata, social, image, content, structured-data, performance, accessibility, security and AI-search issues. A local AI Copilot then helps you understand and fix them — with **no API keys, no account, and no data leaving your machine** unless you choose a remote engine.
+**Crawlora** is a free, open-source, privacy-first SEO audit tool and website intelligence platform. A deterministic audit engine crawls a site and finds technical SEO, metadata, social, image, content, structured-data, performance, accessibility, security and AI-search issues. It then gives you copy-ready fixes, a prioritised action plan and a detailed profile of the site — with **no API keys, no account, and audits stored only in your browser**.
 
 > The CLI and npm packages are still published under the working name `sitelens` (e.g. `npx sitelens audit`).
 
@@ -78,7 +78,7 @@ packages/core   Isomorphic TypeScript engine (browser + Node): crawler, extracto
                 scoring, keyword analysis, fix generators, reports, audit diffing. Node-only SSRF fetcher in core/node.
 packages/cli    CLI, companion HTTP server, MCP server; optional Playwright, Lighthouse, @axe-core/playwright.
 apps/web        Next.js (App Router) + Tailwind v4 + Radix/shadcn-style UI, Zustand, TanStack Table, Recharts,
-                Dexie (IndexedDB), WebLLM + Transformers.js. One server route: the SSRF-guarded fetch proxy.
+                Dexie (IndexedDB). One server route: the SSRF-guarded fetch proxy.
 ```
 
 ### Crawl engines (choose in Settings)
@@ -95,13 +95,9 @@ Browsers cannot read most cross-origin sites, so browser-only mode is honest abo
 
 For each rule: `penalty = weight(severity) × (0.4 + 0.6 × share of pages affected)` with weights critical 25 / high 12 / medium 5 / low 2. Category score = `100 − Σ penalties`. Performance blends a measured Lighthouse/PSI score (70%) with static checks (30%) when available. Overall = weighted mean. Same crawl ⇒ same score.
 
-### Local AI Copilot
+### Website insights
 
-- **WebLLM** — Qwen, Llama, Gemma, Phi and SmolLM builds run on WebGPU in the browser (the list is read from the installed WebLLM version).
-- **Ollama** — optional local companion: `OLLAMA_ORIGINS="http://localhost:3000" ollama serve`.
-- **Transformers.js** — `all-MiniLM-L6-v2` embeddings for semantic retrieval over findings (BM25 fallback).
-
-The Copilot only receives audit evidence and is instructed never to invent measurements. With AI turned off it still returns the most relevant evidence.
+The **Insights** tab profiles the audited site from crawl data only: hosting/CDN and tech stack (from headers and markup), content and link structure, search-appearance coverage, security headers, schema.org types and topics — plus an **action plan** ordered by score impact, using the same formula as the scores.
 
 ---
 

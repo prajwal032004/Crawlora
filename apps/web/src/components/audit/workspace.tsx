@@ -2,7 +2,7 @@
 import { useDeferredValue, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { useRouter, useSearchParams } from "next/navigation";
-import { AlertTriangle, Bot, Braces, Download, FileText, Gauge, Globe, LayoutDashboard, Network, RefreshCw, ScanSearch, Share2, ShieldCheck, Sparkles, Accessibility, Wand2, Image as ImageIcon } from "lucide-react";
+import { AlertTriangle, Lightbulb, Braces, Download, FileText, Gauge, Globe, LayoutDashboard, Network, RefreshCw, ScanSearch, Share2, ShieldCheck, Sparkles, Accessibility, Wand2, Image as ImageIcon } from "lucide-react";
 import { db } from "@/lib/db";
 import { useAudit } from "@/lib/store";
 import { useStartAudit } from "@/lib/use-run";
@@ -24,13 +24,14 @@ import { AiReadinessPanel } from "./ai-readiness";
 import { ExportPanel } from "./export";
 import { ENGINE_INFO, type EngineKind } from "@/lib/fetchers";
 
-// Heavier panels (charts, code generators, local AI) load on first open.
+// Heavier panels (charts, code generators, insights) load on first open.
 const StructurePanel = dynamic(() => import("./structure").then((m) => m.StructurePanel), { loading: () => <PageLoader message="Loading structure…" /> });
 const FixesPanel = dynamic(() => import("./fixes").then((m) => m.FixesPanel), { loading: () => <PageLoader message="Preparing fixes…" /> });
-const CopilotPanel = dynamic(() => import("./copilot").then((m) => m.CopilotPanel), { loading: () => <PageLoader message="Loading Copilot…" /> });
+const InsightsPanel = dynamic(() => import("./insights").then((m) => m.InsightsPanel), { loading: () => <PageLoader message="Building insights…" /> });
 
 const TABS = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
+  { id: "insights", label: "Insights", icon: Lightbulb },
   { id: "issues", label: "Issues", icon: AlertTriangle },
   { id: "pages", label: "Pages", icon: FileText },
   { id: "structure", label: "Structure", icon: Network },
@@ -43,7 +44,6 @@ const TABS = [
   { id: "security", label: "Security", icon: ShieldCheck },
   { id: "ai", label: "AI Readiness", icon: Sparkles },
   { id: "fixes", label: "Fixes", icon: Wand2 },
-  { id: "copilot", label: "Copilot", icon: Bot },
   { id: "export", label: "Export", icon: Download },
 ] as const;
 
@@ -220,8 +220,8 @@ function Panel({ tab, audit, query, onNavigate }: { tab: string; audit: NonNulla
       return <AiReadinessPanel audit={audit} />;
     case "fixes":
       return <FixesPanel audit={audit} />;
-    case "copilot":
-      return <CopilotPanel audit={audit} />;
+    case "insights":
+      return <InsightsPanel audit={audit} onNavigate={onNavigate} />;
     case "export":
       return <ExportPanel audit={audit} />;
     default:

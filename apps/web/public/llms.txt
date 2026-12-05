@@ -1,6 +1,6 @@
 # Crawlora
 
-> Crawlora is a free, open-source SEO audit tool and website checker. It crawls a website and reports technical SEO, metadata, Open Graph, image, content, structured data, performance, accessibility, security and AI-search (GEO/AEO) issues, each with evidence, a suggested fix and a verification method. A private local AI assistant explains and fixes issues. No API keys, no sign-up.
+> Crawlora is a free, open-source SEO audit tool and website checker. It crawls a website and reports technical SEO, metadata, Open Graph, image, content, structured data, performance, accessibility, security and AI-search (GEO/AEO) issues, each with evidence, a suggested fix and a verification method. It adds copy-ready fixes, a prioritised action plan and detailed website insights (hosting, tech stack, content, schema, security). No API keys, no sign-up.
 
 ## Pages
 - [Home — run an SEO audit](https://crawlora-website.vercel.app/): enter a URL to crawl and audit a website

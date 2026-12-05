@@ -1,6 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  Accessibility, Bot, Braces, Cpu, FileCode2, Gauge, GitCompare, Image as ImageIcon, KeyRound, Languages, Network, ScanSearch, Server, Share2, ShieldCheck, Sparkles, Terminal, Type, Wand2,
+  Accessibility, Braces, Lightbulb, FileCode2, Gauge, GitCompare, Image as ImageIcon, KeyRound, Languages, Network, ScanSearch, Server, Share2, ShieldCheck, Sparkles, Terminal, Type, Wand2,
 } from "lucide-react";
 import { UrlForm } from "@/components/url-form";
 import { site } from "@/site.config";
@@ -20,7 +21,7 @@ const FAQ = [
   },
   {
     q: "Is my data private?",
-    a: "Audits are stored only in your browser (IndexedDB). The AI assistant runs locally on your device with WebGPU, or on your own Ollama. Nothing is sent to an AI provider.",
+    a: "Audits are stored only in your browser (IndexedDB). There is no account and no tracking. Pages are fetched through an SSRF-protected proxy — or your own local companion — and nothing is sent to an AI provider.",
   },
   {
     q: "Can I check AI search (GEO / AEO) readiness?",
@@ -62,7 +63,7 @@ function JsonLd() {
         applicationCategory: "DeveloperApplication",
         applicationSubCategory: "SEO audit tool",
         operatingSystem: "Any (web browser)",
-        browserRequirements: "Requires JavaScript. WebGPU optional for local AI.",
+        browserRequirements: "Requires JavaScript.",
         image: `${site.url}/og.jpg`,
         isAccessibleForFree: true,
         license: "https://opensource.org/licenses/MIT",
@@ -96,6 +97,18 @@ const MODULES = [
   { icon: Wand2, title: "Automatic fixes", text: "Metadata, JSON-LD, robots.txt, sitemap.xml, llms.txt and Next.js code." },
 ];
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: site.name,
+    title: `${site.name} — ${site.tagline}`,
+    description: site.shortDescription,
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${site.name} — ${site.headline}`, type: "image/jpeg" }],
+  },
+};
+
 export default function Home() {
   return (
     <div className="relative overflow-hidden">
@@ -112,7 +125,7 @@ export default function Home() {
             Fix everything.
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-muted">
-            {site.name} is a free, open-source SEO audit tool and website checker. A deterministic audit engine finds every technical, SEO, accessibility and AI-search issue — then a local AI helps you fix it. No API keys. No account. Your data stays in your browser.
+            {site.name} is a free, open-source SEO audit tool and website checker. A deterministic audit engine finds every technical, SEO, accessibility and AI-search issue — then gives you copy-ready fixes and a prioritised action plan. No API keys. No account. Your data stays in your browser.
           </p>
         </div>
         <div className="relative mx-auto mt-10 max-w-2xl">
@@ -127,7 +140,7 @@ export default function Home() {
         </div>
         <div className="mx-auto mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-muted">
           <span className="inline-flex items-center gap-1.5"><KeyRound className="h-3.5 w-3.5" /> Zero API keys</span>
-          <span className="inline-flex items-center gap-1.5"><Cpu className="h-3.5 w-3.5" /> Local AI (WebGPU / Ollama)</span>
+          <span className="inline-flex items-center gap-1.5"><Lightbulb className="h-3.5 w-3.5" /> Prioritised action plan</span>
           <span className="inline-flex items-center gap-1.5"><Server className="h-3.5 w-3.5" /> Optional self-hosted companion</span>
           <span className="inline-flex items-center gap-1.5"><FileCode2 className="h-3.5 w-3.5" /> MIT licensed</span>
         </div>
@@ -156,7 +169,7 @@ export default function Home() {
           {[
             { n: "01", t: "Crawl", d: "Follows links and sitemaps like a search engine, politely: robots.txt, crawl-delay and rate limits are honoured." },
             { n: "02", t: "Diagnose", d: "120+ deterministic rules compute findings and scores. Same input, same result — no AI guesswork in the numbers." },
-            { n: "03", t: "Fix & verify", d: "Copy-ready fixes, an AI Copilot grounded in your evidence, and re-audit diffs that prove what improved." },
+            { n: "03", t: "Fix & verify", d: "Copy-ready fixes, a prioritised action plan ranked by score impact, and re-audit diffs that prove what improved." },
           ].map((s) => (
             <div key={s.n}>
               <div className="font-mono text-sm text-accent">{s.n}</div>
@@ -212,14 +225,14 @@ npx sitelens mcp`}
       <section className="mx-auto max-w-[1100px] px-4 pb-24 sm:px-6">
         <div className="card flex flex-col items-start gap-6 p-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-4">
-            <Bot className="mt-1 h-6 w-6 text-accent" />
+            <Lightbulb className="mt-1 h-6 w-6 text-accent" />
             <div>
-              <h2 className="display text-3xl text-fg">A Copilot that read your audit</h2>
-              <p className="mt-1 max-w-xl text-muted">Ask why something matters, get rewritten metadata, or a prioritised plan. Runs Qwen, Llama, Gemma, Phi or SmolLM locally on WebGPU — or your own Ollama.</p>
+              <h2 className="display text-3xl text-fg">Know every website inside out</h2>
+              <p className="mt-1 max-w-xl text-muted">The Insights tab profiles any site: hosting and tech stack, content and link structure, search-appearance coverage, security headers, schema types and topics — plus an action plan ordered by how many points each fix is worth.</p>
             </div>
           </div>
-          <Link href="/settings" className="inline-flex h-10 shrink-0 items-center rounded-lg border border-line-strong px-4 text-sm font-medium text-fg transition hover:bg-sunken">
-            Set up local AI
+          <Link href="/compare" className="inline-flex h-10 shrink-0 items-center rounded-lg border border-line-strong px-4 text-sm font-medium text-fg transition hover:bg-sunken">
+            Compare competitors
           </Link>
         </div>
       </section>

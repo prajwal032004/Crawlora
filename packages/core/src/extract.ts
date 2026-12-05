@@ -187,7 +187,18 @@ export function extractPage(html: string, pageUrl: string): PageData {
   if ($("#app[data-v-app], [data-v-app]").length) frameworkHints.push("Vue");
   if ($('script[src*="/_astro/"], astro-island').length) frameworkHints.push("Astro");
   if ($('meta[name="generator"]').length) frameworkHints.push(`generator: ${$('meta[name="generator"]').attr("content")}`);
-  if (html.includes("/wp-content/")) frameworkHints.push("WordPress");
+  // Only count the site's own WordPress assets: linking to an image on someone else's WordPress site isn't a signal.
+  {
+    const host = (() => {
+      try {
+        return new URL(pageUrl).host.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      } catch {
+        return "";
+      }
+    })();
+    const ownWp = new RegExp(`(?:src|href)=["'](?:(?:https?:)?//${host})?/wp-(?:content|includes|json)/`, "i");
+    if (ownWp.test(html) || /<link[^>]+rel=["']https:\/\/api\.w\.org\//i.test(html)) frameworkHints.push("WordPress");
+  }
   if (html.includes("cdn.shopify.com")) frameworkHints.push("Shopify");
 
   const semantic = {
@@ -210,6 +221,9 @@ export function extractPage(html: string, pageUrl: string): PageData {
     const $el = $(el);
     const type = ($el.attr("type") ?? "text").toLowerCase();
     if (["hidden", "submit", "button", "reset", "image"].includes(type)) return;
+    // Hidden from assistive tech and keyboard (e.g. UI-library "bubble" inputs mirroring a labelled control).
+    if ($el.attr("aria-hidden") === "true" && $el.attr("tabindex") === "-1") return;
+    if ($el.is("[disabled][aria-hidden='true']")) return;
     const id = $el.attr("id");
     const labelled =
       $el.attr("aria-label") || $el.attr("aria-labelledby") || $el.attr("title") || $el.parents("label").length > 0 || (id && $(`label[for="${cssEscape(id)}"]`).length > 0);

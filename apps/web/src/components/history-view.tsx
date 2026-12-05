@@ -4,7 +4,7 @@ import Link from "next/link";
 import { History, Trash2 } from "lucide-react";
 import { diffAudits, type AuditDiff } from "@sitelens/core";
 import { db, type StoredAudit } from "@/lib/db";
-import { Button, Card, CardHeader, EmptyState, SeverityBadge } from "@/components/ui/primitives";
+import { Button, Card, CardHeader, EmptyState, SeverityBadge, PageLoader } from "@/components/ui/primitives";
 import { UrlForm } from "@/components/url-form";
 import { cn, pathOnly, scoreTone, TONE_TEXT, timeAgo } from "@/lib/utils";
 
@@ -39,10 +39,18 @@ export function HistoryView() {
     });
   }, [selected]);
 
-  if (rows === null) return null;
+  if (rows === null)
+    return (
+      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+        <h1 className="display text-4xl text-fg">History</h1>
+        <p className="mt-1 text-sm text-muted">Past audits saved in this browser. Select two audits of the same site to verify what was fixed and what regressed.</p>
+        <PageLoader message="Loading saved audits…" className="min-h-[30vh]" />
+      </div>
+    );
   if (!rows.length)
     return (
       <div className="mx-auto max-w-2xl px-4 py-16">
+        <h1 className="display mb-8 text-center text-4xl text-fg">History</h1>
         <EmptyState icon={<History className="h-5 w-5" />} title="No audits yet" scribble="history starts with one url" description="Audits are saved in this browser automatically." />
         <UrlForm />
       </div>

@@ -13,8 +13,6 @@
     "postinstall": "node -e \"require('fs').copyFileSync(require.resolve('axe-core/axe.min.js'),'public/axe.min.js')\""
   },
   "dependencies": {
-    "@huggingface/transformers": "^3.7.0",
-    "@mlc-ai/web-llm": "^0.2.79",
     "@sitelens/core": "*",
     "@tanstack/react-table": "^8.21.0",
     "axe-core": "^4.10.0",

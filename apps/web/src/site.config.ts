@@ -19,10 +19,10 @@ export const site = {
   tagline: "Free AI SEO audit & website checker",
   headline: "Enter a URL. Understand everything. Fix everything.",
   /** Meta description: kept under ~155 characters so search results don't truncate it. */
-  description: "Free open-source SEO audit tool: crawl any site, find technical SEO, schema, speed and accessibility issues, and fix them with a local AI. No sign-up.",
+  description: "Free open-source SEO audit tool: crawl any site, find technical SEO, schema, speed and accessibility issues, and get a prioritised fix plan. No sign-up.",
   longDescription:
-    "Crawlora is a free, open-source SEO audit tool and website checker. Crawl any site to find technical SEO, Open Graph, structured data, Core Web Vitals, accessibility, security and AI-search issues — with fixes and a private local AI assistant. No API keys, no sign-up.",
-  shortDescription: "Free open-source SEO audit, website crawler and AI fix assistant. No API keys, no sign-up.",
+    "Crawlora is a free, open-source SEO audit tool and website checker. Crawl any site to find technical SEO, Open Graph, structured data, Core Web Vitals, accessibility, security and AI-search issues — with copy-ready fixes, a prioritised action plan and detailed website insights. No API keys, no sign-up.",
+  shortDescription: "Free open-source SEO audit, website crawler and fix planner. No API keys, no sign-up.",
   keywords: [
     "SEO audit tool",
     "free SEO checker",
@@ -43,4 +43,6 @@ export const site = {
   url: resolveUrl(),
   repo: "https://github.com/prajwal032004/Crawlora",
   locale: "en_US",
+  /** Search engine ownership verification tokens (Google Search Console). */
+  verification: { google: "N5z16EW8tGD83J0Mc6vgz1sFqCllk7oVyvOQSNYjanU" },
 } as const;

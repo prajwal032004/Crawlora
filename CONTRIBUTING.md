@@ -19,7 +19,7 @@ Requires Node 20.9+. For browser features (`--render`, `--axe`, `--lighthouse`, 
 |---|---|
 | `packages/core` | Isomorphic audit engine: crawler, extractor, rules, scoring, fixes, reports. No DOM or Node APIs except `src/node/*`. |
 | `packages/cli` | `sitelens` CLI, companion server (`serve`), MCP server (`mcp`), Playwright/Lighthouse/axe integrations. |
-| `apps/web` | Next.js web app. Client-side orchestration, IndexedDB storage, local AI. One server route: the SSRF-guarded fetch proxy. |
+| `apps/web` | Next.js web app. Client-side orchestration, IndexedDB storage, insights. One server route: the SSRF-guarded fetch proxy. |
 
 ## Writing a rule
 

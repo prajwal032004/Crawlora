@@ -19,13 +19,11 @@ export const metadata: Metadata = {
   authors: [{ name: `${site.name} contributors` }],
   creator: site.name,
   category: "technology",
-  alternates: { canonical: "/" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: {
     type: "website",
     siteName: site.name,
     locale: site.locale,
-    url: "/",
     title: `${site.name} — ${site.tagline}`,
     description: site.shortDescription,
     images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${site.name} — ${site.headline}`, type: "image/jpeg" }],
@@ -37,6 +35,7 @@ export const metadata: Metadata = {
     images: [{ url: "/og.jpg", alt: `${site.name} — ${site.headline}` }],
   },
   icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }], apple: "/apple-icon.png" },
+  verification: { google: site.verification.google },
 };
 
 export const viewport: Viewport = {

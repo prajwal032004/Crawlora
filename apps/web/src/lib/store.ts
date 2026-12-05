@@ -4,8 +4,6 @@ import { persist } from "zustand/middleware";
 import type { AuditResult, CrawlProgress } from "@sitelens/core";
 import type { EngineKind } from "./fetchers";
 
-export type AiProvider = "none" | "webllm" | "ollama";
-
 export interface Settings {
   engine: EngineKind;
   companionUrl: string;
@@ -15,11 +13,6 @@ export interface Settings {
   concurrency: number;
   respectRobots: boolean;
   checkExternal: boolean;
-  aiProvider: AiProvider;
-  webllmModel: string;
-  ollamaUrl: string;
-  ollamaModel: string;
-  useEmbeddings: boolean;
   psiKey: string;
 }
 
@@ -32,11 +25,6 @@ export const DEFAULT_SETTINGS: Settings = {
   concurrency: 4,
   respectRobots: true,
   checkExternal: true,
-  aiProvider: "none",
-  webllmModel: "",
-  ollamaUrl: "http://127.0.0.1:11434",
-  ollamaModel: "qwen2.5:3b",
-  useEmbeddings: true,
   psiKey: "",
 };
 

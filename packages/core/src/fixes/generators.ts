@@ -35,7 +35,7 @@ export function detectBrand(pages: HtmlPage[]): string | null {
 
 /**
  * Deterministic metadata suggestions built only from the page's own content.
- * (The AI Copilot can rewrite these further; these are a safe, factual baseline.)
+ * (These are a safe, factual baseline to edit into your own voice.)
  */
 export function suggestMetadata(page: HtmlPage, brand: string | null, primary: string | null): MetaSuggestion {
   const d = page.data;

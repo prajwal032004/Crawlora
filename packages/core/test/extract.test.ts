@@ -80,3 +80,26 @@ describe("readability", () => {
     expect(r.fleschReadingEase).toBeGreaterThan(70);
   });
 });
+
+describe("form label detection", () => {
+  it("ignores aria-hidden helper inputs but counts real unlabelled fields", () => {
+    const d = extractPage(
+      `<html><body>
+        <label for="a">A</label><input id="a">
+        <input type="checkbox" aria-hidden="true" tabindex="-1">
+        <input name="unlabelled">
+      </body></html>`,
+      "https://ex.com/",
+    );
+    expect(d.formsWithoutLabels).toBe(1);
+  });
+});
+
+describe("framework hints", () => {
+  it("detects WordPress from own assets only", () => {
+    const own = extractPage(`<html><head><link rel="stylesheet" href="/wp-content/themes/x/style.css"></head><body></body></html>`, "https://site.com/");
+    expect(own.frameworkHints).toContain("WordPress");
+    const foreign = extractPage(`<html><body><img src="https://blog.other.com/wp-content/uploads/a.png"></body></html>`, "https://site.com/");
+    expect(foreign.frameworkHints).not.toContain("WordPress");
+  });
+});

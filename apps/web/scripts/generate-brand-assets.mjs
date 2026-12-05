@@ -91,9 +91,9 @@ h1{margin-top:38px;font-family:"Chewy",cursive;font-weight:400;font-size:66px;li
 <div class="left">
   <div class="brand"><img src="${iconUri}" alt=""><div class="word">${NAME}</div></div>
   <h1>Enter a URL.<br>Understand <span class="grad">everything</span>.<br>Fix everything.</h1>
-  <p class="sub"><b>Free, open-source SEO audit</b> &amp; website checker with a private local AI copilot.</p>
+  <p class="sub"><b>Free, open-source SEO audit</b> &amp; website checker with a prioritised fix plan.</p>
 </div>
-<div class="chips"><div class="chip"><i></i>120+ SEO rules</div><div class="chip"><i></i>Local AI</div><div class="chip"><i></i>Zero API keys</div><div class="chip"><i></i>MIT</div></div>
+<div class="chips"><div class="chip"><i></i>120+ SEO rules</div><div class="chip"><i></i>Fix plan</div><div class="chip"><i></i>Zero API keys</div><div class="chip"><i></i>MIT</div></div>
 <div class="card">
   <div class="bar-top"><span></span><span></span><span></span><div class="url">https://your-site.com</div></div>
   <div class="score">

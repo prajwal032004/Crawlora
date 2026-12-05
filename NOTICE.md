@@ -22,6 +22,4 @@ Bundled via the `geist` npm package, SIL Open Font License 1.1.
 
 ## Runtime dependencies
 
-axe-core (MPL-2.0, loaded unmodified from `public/axe.min.js`), Lighthouse (Apache-2.0), Playwright (Apache-2.0),
-WebLLM (Apache-2.0), Transformers.js (Apache-2.0). Downloaded AI model weights (Qwen, Llama, Gemma, Phi, SmolLM)
-carry their own licences, which you accept when choosing a model.
+axe-core (MPL-2.0, loaded unmodified from `public/axe.min.js`), Lighthouse (Apache-2.0), Playwright (Apache-2.0).

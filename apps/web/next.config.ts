@@ -7,19 +7,33 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
+/**
+ * Content-Security-Policy (production only; dev tooling needs eval).
+ * - img-src https: — the Images tab previews images straight from audited sites.
+ * - style/font https: — the sandboxed axe-core scan loads the audited page's own CSS for contrast checks.
+ * - connect-src — our proxy, Google PageSpeed, Cloudflare DNS-over-HTTPS and the optional local companion.
+ */
+const csp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline' https:",
+  "img-src 'self' data: blob: https: http:",
+  "font-src 'self' data: https:",
+  "connect-src 'self' https://www.googleapis.com https://cloudflare-dns.com http://127.0.0.1:* http://localhost:*",
+  "frame-src 'self'",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self' https:", // the sandboxed axe scan sets <base href> to the audited page
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join("; ");
+if (process.env.NODE_ENV === "production") securityHeaders.push({ key: "Content-Security-Policy", value: csp });
+
 const config: NextConfig = {
   reactStrictMode: true,
   transpilePackages: ["@sitelens/core"],
-  serverExternalPackages: ["@huggingface/transformers", "onnxruntime-node", "sharp"],
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
-  },
-  turbopack: {
-    resolveAlias: {
-      // Transformers.js server-only deps must never reach the browser bundle.
-      "onnxruntime-node": { browser: "./src/lib/empty.ts" },
-      sharp: { browser: "./src/lib/empty.ts" },
-    },
   },
 };
 

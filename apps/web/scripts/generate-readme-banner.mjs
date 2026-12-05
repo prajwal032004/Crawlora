@@ -110,10 +110,10 @@ h1{margin-top:${social ? 34 : 24}px;font-family:"Chewy",cursive;font-weight:400;
 <div class="left">
   <div class="brand"><img src="${iconUri}" alt=""><div class="word">${NAME}</div></div>
   <h1>${social ? "Enter a URL.<br>Understand" : "Enter a URL. Understand"} <span class="grad">everything</span>.<br>Fix everything.</h1>
-  <p class="sub"><b>Open-source SEO audit</b> &amp; website intelligence — with a private, local AI copilot.</p>
+  <p class="sub"><b>Open-source SEO audit</b> &amp; website intelligence — with a prioritised fix plan.</p>
   <div class="chips">
     <div class="chip"><i style="background:#8b5cf6"></i>120+ rules</div>
-    <div class="chip"><i style="background:#06b6d4"></i>Local AI</div>
+    <div class="chip"><i style="background:#06b6d4"></i>Fix plan</div>
     <div class="chip"><i style="background:#10b981"></i>Zero API keys</div>
     <div class="chip"><i style="background:#f59e0b"></i>CLI · CI · MCP</div>
   </div>

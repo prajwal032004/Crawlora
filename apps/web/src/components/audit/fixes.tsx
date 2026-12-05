@@ -47,7 +47,7 @@ export function FixesPanel({ audit }: { audit: AuditResult }) {
         <Card>
           <CardHeader
             title="Metadata suggestions"
-            description="Built deterministically from the page's own title, H1, detected topic and opening text. Ask the Copilot to rewrite them in your voice."
+            description="Built deterministically from the page's own title, H1, detected topic and opening text. Edit them into your own voice before publishing."
             action={<PagePicker audit={audit} value={page.finalUrl} onChange={setUrl} />}
           />
           <div className="grid gap-5 p-5 lg:grid-cols-2">

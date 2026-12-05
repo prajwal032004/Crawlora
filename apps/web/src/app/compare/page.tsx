@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { CompareView } from "@/components/compare-view";
 import { site } from "@/site.config";
 
 const TITLE = "Compare competitor websites — free SEO comparison";
 const DESCRIPTION = "Compare SEO scores, metadata, structured data, performance and topic gaps of up to five websites side by side. Free, open source, no sign-up.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: "/compare" },
-  openGraph: { type: "website", url: "/compare", title: TITLE, description: DESCRIPTION, images: [{ url: "/og.jpg", width: 1200, height: 630 }] },
-};
+export const metadata: Metadata = pageMeta({ path: "/compare", title: TITLE, description: DESCRIPTION });
 
 const STEPS = [
   { t: "Add up to five sites", d: "Enter your own website and up to four competitors. Each one is crawled with the same rules, limits and politeness settings." },

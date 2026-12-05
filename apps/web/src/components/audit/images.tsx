@@ -152,7 +152,7 @@ export function ImagesPanel({ audit }: { audit: AuditResult }) {
           <EmptyState icon={<Images className="h-5 w-5" />} title={all.length ? "No images match" : "No images found"} description={all.length ? "Try another filter or search." : "None of the crawled pages contain <img> elements."} />
         ) : (
           <>
-            <ul className="grid gap-px bg-line sm:grid-cols-2 xl:grid-cols-3">
+            <ul className="grid gap-px bg-line sm:grid-cols-2 xl:grid-cols-3 [&>*]:min-w-0">
               {rows.slice(0, limit).map((r) => (
                 <ImageCard key={r.url} row={r} />
               ))}

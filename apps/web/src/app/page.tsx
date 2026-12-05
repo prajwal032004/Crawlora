@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import {
   Accessibility, Braces, Lightbulb, FileCode2, Gauge, GitCompare, Image as ImageIcon, KeyRound, Languages, Network, ScanSearch, Server, Share2, ShieldCheck, Sparkles, Terminal, Type, Wand2,
 } from "lucide-react";
 import { UrlForm } from "@/components/url-form";
+import { MarkedPage } from "@/components/home/marked-page";
 import { site } from "@/site.config";
 
 const FAQ = [
@@ -97,48 +99,67 @@ const MODULES = [
   { icon: Wand2, title: "Automatic fixes", text: "Metadata, JSON-LD, robots.txt, sitemap.xml, llms.txt and Next.js code." },
 ];
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: "/",
-    siteName: site.name,
-    title: `${site.name} — ${site.tagline}`,
-    description: site.shortDescription,
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${site.name} — ${site.headline}`, type: "image/jpeg" }],
-  },
-};
+export const metadata: Metadata = pageMeta({ path: "/", title: `${site.name} — ${site.tagline}`, description: site.description, absoluteTitle: true });
+
+const STATS = [
+  { v: "120+", l: "rules, every audit" },
+  { v: "12", l: "lenses on one crawl" },
+  { v: "0", l: "API keys or accounts" },
+  { v: "100%", l: "stored in your browser" },
+];
+
+const STEPS = [
+  { hand: "first", t: "Crawl", d: "Follows links and sitemaps like a search engine, politely: robots.txt, crawl-delay and rate limits are honoured." },
+  { hand: "then", t: "Diagnose", d: "120+ deterministic rules compute findings and scores. Same input, same result — no guesswork in the numbers." },
+  { hand: "finally", t: "Fix & verify", d: "Copy-ready fixes, an action plan ranked by score impact, and re-audit diffs that prove what improved." },
+];
 
 export default function Home() {
   return (
     <div className="relative overflow-hidden">
       <JsonLd />
-      <div className="grid-bg pointer-events-none absolute inset-x-0 top-0 h-[640px]" aria-hidden />
-      <section className="relative mx-auto max-w-[1100px] px-4 pb-20 pt-16 sm:px-6 sm:pt-24">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="scribble text-xl sm:text-2xl">for developers, agencies and website owners</p>
-          <h1 className="display mt-4 text-[44px] leading-[1.02] text-fg sm:text-[68px]">
+      <div className="grid-bg pointer-events-none absolute inset-x-0 top-0 h-[560px] sm:h-[680px]" aria-hidden />
+      <div className="pointer-events-none absolute left-1/2 top-[-180px] h-[420px] w-[720px] max-w-[140vw] -translate-x-1/2 rounded-full bg-accent/15 blur-3xl" aria-hidden />
+
+      {/* ── Hero ─────────────────────────────────────────────── */}
+      <section className="relative mx-auto max-w-[1100px] px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-20">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="scribble inline-block rotate-[-2deg] text-xl sm:text-2xl">
+            hey, drop a link and I&apos;ll read every page
+          </p>
+          <h1 className="display mt-4 text-[40px] leading-[1.04] text-fg min-[400px]:text-[46px] sm:text-[60px] lg:text-[70px]">
             Enter a URL.
             <br />
-            Understand <span className="doodle text-accent">everything</span>.
+            Understand{" "}
+            <span className="relative inline-block">
+              <span className="doodle text-accent">everything</span>
+              <svg viewBox="0 0 300 20" className="draw draw-load absolute -bottom-2 left-0 h-3 w-full sm:-bottom-3 sm:h-4" fill="none" preserveAspectRatio="none" aria-hidden>
+                <path d="M4 13 C 60 4, 120 18, 170 9 S 260 6, 296 11" stroke="var(--accent)" strokeWidth="4" strokeLinecap="round" pathLength="1" />
+              </svg>
+            </span>
+            .
             <br />
             Fix everything.
           </h1>
-          <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-muted">
-            {site.name} is a free, open-source SEO audit tool and website checker. A deterministic audit engine finds every technical, SEO, accessibility and AI-search issue — then gives you copy-ready fixes and a prioritised action plan. No API keys. No account. Your data stays in your browser.
+          <p className="mx-auto mt-6 max-w-xl text-[16px] leading-relaxed text-muted sm:text-[17px]">
+            {site.name} is a free, open-source SEO audit tool and website checker. It finds every technical, SEO, accessibility and AI-search issue — then hands you copy-ready fixes and a prioritised action plan. No API keys. No account. Your data stays in your browser.
           </p>
         </div>
-        <div className="relative mx-auto mt-10 max-w-2xl">
-          <UrlForm autoFocus />
-          <span className="scribble pointer-events-none absolute -right-36 top-2 hidden rotate-[-6deg] text-lg lg:block" aria-hidden>
+
+        <div className="relative mx-auto mt-9 max-w-2xl sm:mt-10">
+          <UrlForm autoFocus examples={["htmx.org", "web.dev", "nextjs.org"]} />
+          <span className="scribble pointer-events-none absolute -right-40 top-0 hidden rotate-[-6deg] text-xl lg:block" aria-hidden>
             paste any site
-            <svg viewBox="0 0 80 30" className="mt-1 h-6 w-16 text-subtle" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-              <path d="M78 5 C55 2, 25 10, 6 24" />
-              <path d="M6 24 l9 -1 M6 24 l3 -8" />
+            <svg viewBox="0 0 80 30" className="draw draw-load mt-1 h-7 w-20 text-accent" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <path d="M78 5 C55 2, 25 10, 6 24 M6 24 l10 -1 M6 24 l3 -9" pathLength="1" />
             </svg>
           </span>
+          <span className="scribble pointer-events-none absolute -left-48 top-3 hidden rotate-[5deg] text-lg xl:block" aria-hidden>
+            no sign up, promise
+          </span>
         </div>
-        <div className="mx-auto mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-muted">
+
+        <div className="mx-auto mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] text-muted">
           <span className="inline-flex items-center gap-1.5"><KeyRound className="h-3.5 w-3.5" /> Zero API keys</span>
           <span className="inline-flex items-center gap-1.5"><Lightbulb className="h-3.5 w-3.5" /> Prioritised action plan</span>
           <span className="inline-flex items-center gap-1.5"><Server className="h-3.5 w-3.5" /> Optional self-hosted companion</span>
@@ -146,17 +167,43 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── Stats ────────────────────────────────────────────── */}
+      <section className="relative mx-auto max-w-[1100px] px-4 sm:px-6" aria-label="At a glance">
+        <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+          {STATS.map((x) => (
+            <li key={x.l} className="bg-elev px-4 py-5 text-center sm:py-6">
+              <div className="display text-4xl text-fg sm:text-5xl">{x.v}</div>
+              <div className="scribble mt-1 text-lg sm:text-xl">{x.l}</div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ── Red-pen showcase ─────────────────────────────────── */}
+      <section className="relative mx-auto max-w-[1100px] px-4 pb-24 pt-20 sm:px-6 sm:pt-24">
+        <div className="mb-10 max-w-2xl">
+          <p className="scribble text-xl text-accent sm:text-2xl">like a teacher with a red pen</p>
+          <h2 className="display mt-1 text-[34px] leading-tight text-fg sm:text-5xl">Your site, marked up by hand.</h2>
+          <p className="mt-3 text-muted">
+            Every problem is pinned to the exact page and element, with the evidence, why it matters, a concrete fix and a way to verify it. Here&apos;s the kind of thing it catches.
+          </p>
+        </div>
+        <MarkedPage />
+      </section>
+
+      {/* ── Modules ──────────────────────────────────────────── */}
       <section className="relative mx-auto max-w-[1100px] px-4 pb-24 sm:px-6">
-        <div className="mb-8 flex items-end justify-between gap-4">
+        <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="display text-4xl text-fg">One crawl. Twelve lenses.</h2>
+            <h2 className="display text-[34px] leading-tight text-fg sm:text-4xl">One crawl. Twelve lenses.</h2>
             <p className="mt-2 max-w-xl text-muted">Every finding includes the affected URL, severity, evidence, an explanation, a concrete fix and a way to verify it.</p>
           </div>
+          <span className="scribble rotate-[-3deg] self-start text-xl text-accent sm:self-auto sm:text-2xl">all included, always free</span>
         </div>
         <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {MODULES.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="bg-elev p-5 transition hover:bg-sunken">
-              <Icon className="h-5 w-5 text-accent" aria-hidden />
+            <div key={title} className="group bg-elev p-5 transition hover:bg-sunken">
+              <Icon className="h-5 w-5 text-accent transition group-hover:scale-110" aria-hidden />
               <h3 className="mt-3 text-[15px] font-semibold text-fg">{title}</h3>
               <p className="mt-1 text-sm leading-relaxed text-muted">{text}</p>
             </div>
@@ -164,25 +211,30 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── Steps ────────────────────────────────────────────── */}
       <section className="border-y border-line bg-sunken/60">
-        <div className="mx-auto grid max-w-[1100px] gap-10 px-4 py-20 sm:px-6 lg:grid-cols-3">
-          {[
-            { n: "01", t: "Crawl", d: "Follows links and sitemaps like a search engine, politely: robots.txt, crawl-delay and rate limits are honoured." },
-            { n: "02", t: "Diagnose", d: "120+ deterministic rules compute findings and scores. Same input, same result — no AI guesswork in the numbers." },
-            { n: "03", t: "Fix & verify", d: "Copy-ready fixes, a prioritised action plan ranked by score impact, and re-audit diffs that prove what improved." },
-          ].map((s) => (
-            <div key={s.n}>
-              <div className="font-mono text-sm text-accent">{s.n}</div>
-              <h3 className="display mt-2 text-3xl text-fg">{s.t}</h3>
+        <ol className="mx-auto grid max-w-[1100px] gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-3 lg:gap-14">
+          {STEPS.map((s, i) => (
+            <li key={s.t} className="relative">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-sm text-accent">0{i + 1}</span>
+                <span className="scribble text-2xl">{s.hand}</span>
+              </div>
+              <h3 className="display mt-1 text-3xl text-fg">{s.t}</h3>
               <p className="mt-2 text-muted">{s.d}</p>
-            </div>
+              {i < STEPS.length - 1 && (
+                <svg viewBox="0 0 60 24" className="absolute -right-12 top-4 hidden h-6 w-14 text-subtle lg:block" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+                  <path d="M2 14 C 18 4, 36 22, 54 10 M54 10 l-8 0 M54 10 l-3 7" />
+                </svg>
+              )}
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
       <section className="mx-auto grid max-w-[1100px] gap-10 px-4 py-24 sm:px-6 lg:grid-cols-2">
         <div>
-          <h2 className="display text-4xl text-fg">Honest by design</h2>
+          <h2 className="display text-[34px] leading-tight text-fg sm:text-4xl">Honest by design</h2>
           <p className="mt-3 text-muted">
             {site.name} never invents keyword volumes, backlink counts, rankings or speed scores. Measurements come from real tools — Lighthouse, PageSpeed Insights, axe-core, DNS — and are labelled with their source. When something can&apos;t be measured in your current mode, we say so.
           </p>
@@ -238,7 +290,7 @@ npx sitelens mcp`}
       </section>
 
       <section className="mx-auto max-w-[1100px] px-4 pb-24 sm:px-6" aria-labelledby="faq-heading">
-        <h2 id="faq-heading" className="display text-4xl text-fg">Questions, answered</h2>
+        <h2 id="faq-heading" className="display text-[34px] leading-tight text-fg sm:text-4xl">Questions, answered</h2>
         <div className="mt-8 divide-y divide-line rounded-xl border border-line bg-elev">
           {FAQ.map((f) => (
             <details key={f.q} className="group px-5 py-4 [&_summary::-webkit-details-marker]:hidden">
@@ -253,9 +305,19 @@ npx sitelens mcp`}
       </section>
 
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-[1100px] flex-col gap-3 px-4 py-8 text-[13px] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <span className="font-brandmark text-lg text-fg">{site.name}</span>
-          <span>Open source · MIT · Privacy-first. Audits are stored only in your browser (IndexedDB).</span>
+        <div className="mx-auto grid max-w-[1100px] gap-8 px-4 py-10 text-[13px] text-muted sm:px-6 md:grid-cols-[1fr_auto] md:items-end">
+          <div>
+            <span className="font-brandmark text-3xl text-fg">{site.name}</span>
+            <p className="scribble mt-1 text-xl">built in the open, checked by hand</p>
+            <p className="mt-3 max-w-md">Open source · MIT · Privacy-first. Audits are stored only in your browser (IndexedDB).</p>
+          </div>
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="/compare" className="hover:text-fg">Compare</Link>
+            <Link href="/history" className="hover:text-fg">History</Link>
+            <Link href="/settings" className="hover:text-fg">Settings</Link>
+            <a href={site.repo} target="_blank" rel="noreferrer" className="hover:text-fg">GitHub</a>
+            <a href="/llms.txt" className="hover:text-fg">llms.txt</a>
+          </nav>
         </div>
       </footer>
     </div>

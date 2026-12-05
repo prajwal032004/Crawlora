@@ -1,8 +1,9 @@
 "use client";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
-import { Command, Moon, Sun } from "lucide-react";
+import { Command, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { Logo } from "./logo";
 import { cn } from "@/lib/utils";
 import { site } from "@/site.config";
@@ -17,6 +18,12 @@ const NAV = [
 export function SiteHeader() {
   const path = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [path]);
+  const palette = () => {
+    setOpen(false);
+    window.dispatchEvent(new CustomEvent("sitelens:palette"));
+  };
   return (
     <header className="no-print sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-6 px-4 sm:px-6">
@@ -29,8 +36,11 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-2">
+          <button onClick={palette} className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted transition hover:bg-sunken hover:text-fg sm:hidden" aria-label="Search and commands">
+            <Search className="h-4 w-4" />
+          </button>
           <button
-            onClick={() => window.dispatchEvent(new CustomEvent("sitelens:palette"))}
+            onClick={palette}
             className="hidden h-8 items-center gap-2 rounded-lg border border-line bg-sunken pl-2.5 pr-1.5 text-[13px] text-muted transition hover:text-fg sm:inline-flex"
           >
             <Command className="h-3.5 w-3.5" />
@@ -50,8 +60,31 @@ export function SiteHeader() {
             <Sun className="hidden h-4 w-4 dark:block" />
             <Moon className="h-4 w-4 dark:hidden" />
           </button>
+          <button
+            onClick={() => setOpen((o) => !o)}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted transition hover:bg-sunken hover:text-fg md:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+          >
+            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
         </div>
       </div>
+      {open && (
+        <nav id="mobile-nav" aria-label="Main" className="fade-in border-t border-line bg-bg/95 px-4 pb-4 pt-2 backdrop-blur-md md:hidden">
+          {NAV.map((n) => (
+            <Link
+              key={n.href}
+              href={n.href}
+              className={cn("flex items-center justify-between rounded-lg px-3 py-3 text-[15px] font-medium transition", path.startsWith(n.href) ? "bg-sunken text-fg" : "text-muted hover:bg-sunken hover:text-fg")}
+            >
+              {n.label}
+            </Link>
+          ))}
+          <p className="scribble px-3 pt-3 text-lg">enter a url to start</p>
+        </nav>
+      )}
     </header>
   );
 }

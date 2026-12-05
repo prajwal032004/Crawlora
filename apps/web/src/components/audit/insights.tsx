@@ -154,7 +154,7 @@ export function InsightsPanel({ audit, onNavigate }: { audit: AuditResult; onNav
   const summary = useMemo(() => summaryText(audit, x), [audit, x]);
 
   return (
-    <div className="grid gap-4 lg:grid-cols-12">
+    <div className="grid gap-4 lg:grid-cols-12 [&>*]:min-w-0">
       {/* Profile */}
       <Card className="lg:col-span-12">
         <div className="flex flex-col gap-5 p-5 md:flex-row md:items-start">
@@ -258,7 +258,7 @@ export function InsightsPanel({ audit, onNavigate }: { audit: AuditResult; onNav
           {x.coverage.map(([label, have]) => {
             const v = pct(have, x.n);
             return (
-              <li key={label} className="grid grid-cols-[1fr_120px_44px] items-center gap-3 text-[13px]">
+              <li key={label} className="grid grid-cols-[1fr_80px_40px] items-center gap-3 text-[13px] sm:grid-cols-[1fr_120px_44px]">
                 <span className="text-muted">{label}</span>
                 <div className="h-1.5 overflow-hidden rounded-full bg-line">
                   <div className={cn("h-full rounded-full", v >= 90 ? "bg-good" : v >= 50 ? "bg-warn" : "bg-bad")} style={{ width: `${Math.max(v, 2)}%` }} />
@@ -278,7 +278,7 @@ export function InsightsPanel({ audit, onNavigate }: { audit: AuditResult; onNav
           <Stat label="H2 headings" value={x.headings.h2} />
           <Stat label="H3 headings" value={x.headings.h3} />
         </div>
-        <div className="grid gap-px bg-line sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-px bg-line sm:grid-cols-2 [&>*]:min-w-0">
           <PageList title="Most content" rows={x.longest.map((p) => [p.finalUrl, `${p.data.wordCount} words`])} />
           <PageList title="Least content" rows={x.shortest.map((p) => [p.finalUrl, `${p.data.wordCount} words`])} />
           <PageList title="Most linked internally" rows={x.topLinked.map(([u, c]) => [u, `${c} links`])} />
@@ -356,7 +356,7 @@ function Row({ ok, label, detail, neutral }: { ok: boolean; label: string; detai
   return (
     <li className="flex items-center gap-3 px-5 py-2">
       {ok ? <Check className="h-4 w-4 shrink-0 text-good" /> : neutral ? <Minus className="h-4 w-4 shrink-0 text-subtle" /> : <X className="h-4 w-4 shrink-0 text-bad" />}
-      <span className="w-48 shrink-0 text-fg">{label}</span>
+      <span className="w-32 shrink-0 text-fg sm:w-48">{label}</span>
       <span className="min-w-0 flex-1 truncate font-mono text-[12px] text-muted" title={detail}>
         {detail}
       </span>

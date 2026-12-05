@@ -16,7 +16,7 @@ export function AiReadinessPanel({ audit }: { audit: AuditResult }) {
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-3 [&>*]:min-w-0">
         <Card className="p-5">
           <div className="text-[12px] text-muted">Content visible without JavaScript</div>
           <div className="mt-1 text-2xl font-semibold tabular-nums text-fg">{html.length ? Math.round(((html.length - csr) / html.length) * 100) : 0}%</div>

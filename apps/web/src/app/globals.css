@@ -235,3 +235,21 @@
 @media (prefers-reduced-motion: reduce) {
   .fade-in, .progress-shine::after { animation: none; }
 }
+
+/* ── Hand-drawn strokes ─────────────────────────────────────────
+   SVG paths use pathLength="1"; .draw-load draws on page load, .draw draws when scrolled into view
+   (where scroll-driven animations are supported — otherwise they are simply shown). */
+@keyframes draw-stroke { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.draw path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.draw-load path { stroke-dashoffset: 1; animation: draw-stroke 900ms cubic-bezier(.65,0,.35,1) 350ms forwards; }
+@supports (animation-timeline: view()) {
+  .draw:not(.draw-load) path {
+    stroke-dashoffset: 1;
+    animation: draw-stroke linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 40%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .draw path, .draw-load path { animation: none !important; stroke-dashoffset: 0 !important; }
+}

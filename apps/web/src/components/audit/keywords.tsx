@@ -34,7 +34,7 @@ export function KeywordsPanel({ audit }: { audit: AuditResult }) {
           </>
         )}
       </p>
-      <div className="grid gap-4 lg:grid-cols-12">
+      <div className="grid gap-4 lg:grid-cols-12 [&>*]:min-w-0">
         <Card className="lg:col-span-5">
           <CardHeader title="Site topics" description="Recurring phrases across crawled pages" />
           <ul className="space-y-1.5 p-5">

@@ -183,7 +183,7 @@ function QuickResult({ r }: { r: QuickSpeedResult }) {
         <Stat label="Render-blocking" value={<span className={r.renderBlocking.length > 3 ? "text-warn" : ""}>{r.renderBlocking.length}</span>} hint="in <head>" />
         <Stat label="Compression" value={r.compressed === null ? "n/a" : r.compressed ? <span className="text-good">on</span> : <span className="text-bad">off</span>} hint={r.cacheControl ? `cache: ${r.cacheControl.slice(0, 28)}` : "no cache-control"} />
       </div>
-      <div className="grid gap-px border-t border-line bg-line md:grid-cols-2">
+      <div className="grid gap-px border-t border-line bg-line md:grid-cols-2 [&>*]:min-w-0">
         <div className="bg-elev p-5">
           <div className="mb-3 text-[11px] font-semibold uppercase tracking-wider text-subtle">Weight by type</div>
           {(

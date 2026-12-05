@@ -101,7 +101,7 @@ export function StructurePanel({ audit }: { audit: AuditResult }) {
   const topLinked = [...audit.crawl.pages].filter((p) => p.data).sort((a, b) => b.inlinks - a.inlinks).slice(0, 8);
 
   return (
-    <div className="grid gap-4 lg:grid-cols-12">
+    <div className="grid gap-4 lg:grid-cols-12 [&>*]:min-w-0">
       <Card className="lg:col-span-7">
         <CardHeader title="Site architecture" description="URL hierarchy of crawled pages. Dot = HTTP status (green 2xx, amber 3xx, red error)." />
         <ul className="scroll-thin max-h-[70vh] overflow-auto p-2">

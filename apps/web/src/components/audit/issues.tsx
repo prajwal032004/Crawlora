@@ -215,7 +215,7 @@ function GroupDetail({ group }: { group: Group }) {
   const f = group.findings[0]!;
   const withCode = group.findings.find((x) => x.fixCode);
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
+    <div className="grid gap-5 lg:grid-cols-2 [&>*]:min-w-0">
       <div className="space-y-4 text-[13px] leading-relaxed">
         <section>
           <h4 className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-subtle">Why it matters</h4>

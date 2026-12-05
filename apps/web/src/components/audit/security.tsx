@@ -11,7 +11,7 @@ export function SecurityPanel({ audit }: { audit: AuditResult }) {
   const dns = audit.measurements.dns;
   return (
     <div className="space-y-4">
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
         <Card>
           <CardHeader title="Response headers" description={home ? `Homepage: ${home.finalUrl}` : undefined} />
           {home && !home.headersComplete ? (

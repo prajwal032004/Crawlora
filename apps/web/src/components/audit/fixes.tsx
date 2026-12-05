@@ -50,7 +50,7 @@ export function FixesPanel({ audit }: { audit: AuditResult }) {
             description="Built deterministically from the page's own title, H1, detected topic and opening text. Edit them into your own voice before publishing."
             action={<PagePicker audit={audit} value={page.finalUrl} onChange={setUrl} />}
           />
-          <div className="grid gap-5 p-5 lg:grid-cols-2">
+          <div className="grid gap-5 p-5 lg:grid-cols-2 [&>*]:min-w-0">
             <Compare label="Title" current={meta.currentTitle} suggested={meta.suggestedTitle} range={[30, 60]} />
             <Compare label="Meta description" current={meta.currentDescription} suggested={meta.suggestedDescription} range={[70, 160]} />
           </div>

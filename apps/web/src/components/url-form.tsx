@@ -8,7 +8,7 @@ import { useStartAudit } from "@/lib/use-run";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
-export function UrlForm({ autoFocus = false, size = "lg" }: { autoFocus?: boolean; size?: "lg" | "md" }) {
+export function UrlForm({ autoFocus = false, size = "lg", examples = [] }: { autoFocus?: boolean; size?: "lg" | "md"; examples?: string[] }) {
   const [value, setValue] = useState("");
   const [error, setError] = useState<string | null>(null);
   const start = useStartAudit();
@@ -46,17 +46,17 @@ export function UrlForm({ autoFocus = false, size = "lg" }: { autoFocus?: boolea
           placeholder="yourwebsite.com"
           aria-invalid={!!error}
           aria-describedby={error ? "url-error" : "url-hint"}
-          className={cn("min-w-0 flex-1 bg-transparent font-mono text-fg outline-none placeholder:text-subtle", size === "lg" ? "h-12 text-lg" : "h-10 text-[15px]")}
+          className={cn("min-w-0 flex-1 bg-transparent font-mono text-fg outline-none placeholder:text-subtle", size === "lg" ? "h-12 text-base sm:text-lg" : "h-10 text-base sm:text-[15px]")}
         />
         <button
           type="submit"
           disabled={running}
           className={cn(
             "inline-flex shrink-0 items-center gap-2 rounded-xl bg-fg font-medium text-bg transition hover:opacity-90 active:scale-[0.98] disabled:opacity-60",
-            size === "lg" ? "h-12 px-5 text-[15px]" : "h-10 px-4 text-sm",
+            size === "lg" ? "h-12 px-4 text-[15px] sm:px-5" : "h-10 px-4 text-sm",
           )}
         >
-          {running ? "Auditing…" : "Audit site"}
+          {running ? "Auditing…" : <><span className="sm:hidden">Audit</span><span className="hidden sm:inline">Audit site</span></>}
           <ArrowRight className="h-4 w-4" />
         </button>
       </div>
@@ -71,6 +71,26 @@ export function UrlForm({ autoFocus = false, size = "lg" }: { autoFocus?: boolea
             change
           </Link>
         </p>
+      )}
+      {examples.length > 0 && (
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+          <span className="scribble text-lg">or try</span>
+          {examples.map((ex) => (
+            <button
+              key={ex}
+              type="button"
+              disabled={running}
+              onClick={() => {
+                setValue(ex);
+                const url = coerceStartUrl(ex);
+                if (url) start(url);
+              }}
+              className="rounded-full border border-line-strong bg-elev px-3 py-1 font-mono text-[12.5px] text-muted transition hover:border-accent hover:text-fg disabled:opacity-50"
+            >
+              {ex}
+            </button>
+          ))}
+        </div>
       )}
     </form>
   );

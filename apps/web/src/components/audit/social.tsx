@@ -52,7 +52,7 @@ export function SocialPanel({ audit }: { audit: AuditResult }) {
         <h2 className="mr-auto text-lg font-semibold text-fg">Social sharing previews</h2>
         <Select value={page.finalUrl} onChange={setUrl} options={pages.map((p) => ({ value: p.finalUrl, label: new URL(p.finalUrl).pathname }))} className="max-w-xs" />
       </div>
-      <div className="grid gap-4 lg:grid-cols-12">
+      <div className="grid gap-4 lg:grid-cols-12 [&>*]:min-w-0">
         <div className="space-y-4 lg:col-span-7">
           <Card className="overflow-hidden">
             <CardHeader title="Large card" description="Approximation of Facebook / LinkedIn / Slack link unfurls" />

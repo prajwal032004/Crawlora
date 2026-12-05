@@ -37,7 +37,7 @@ export function Overview({ audit, onNavigate }: { audit: AuditResult; onNavigate
   const top = [...groups.values()].sort((a, b) => SEVERITIES.indexOf(a.severity) - SEVERITIES.indexOf(b.severity) || b.n - a.n).slice(0, 8);
 
   return (
-    <div className="grid gap-4 lg:grid-cols-12">
+    <div className="grid gap-4 lg:grid-cols-12 [&>*]:min-w-0">
       <Card className="flex flex-col items-center justify-center gap-3 p-6 lg:col-span-3">
         <ScoreRing score={audit.overall} size={152} stroke={10} label="Overall" />
         <p className="text-center text-[12px] text-muted">Weighted average of {audit.scores.filter((s) => s.score !== null).length} category scores. Deterministic — re-running on the same crawl yields the same score.</p>

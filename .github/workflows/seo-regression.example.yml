@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
 
       # Baseline: audit production and keep the JSON report
-      - uses: sitelens/sitelens@v0
+      - uses: prajwal032004/Crawlora@main
         with:
           url: https://example.com
           max-pages: 50
@@ -20,7 +20,7 @@ jobs:
           out: baseline
 
       # Candidate: audit the preview deployment against the baseline
-      - uses: sitelens/sitelens@v0
+      - uses: prajwal032004/Crawlora@main
         with:
           url: https://preview.example.com
           max-pages: 50

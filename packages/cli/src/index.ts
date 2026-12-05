@@ -79,7 +79,7 @@ program
     log(c.green("Created sitelens.config.mjs"));
   });
 
-const CONFIG_TEMPLATE = `// SiteLens configuration — https://github.com/sitelens/sitelens
+const CONFIG_TEMPLATE = `// SiteLens configuration — https://github.com/prajwal032004/Crawlora
 /** @type {import('sitelens').SiteLensConfig} */
 export default {
   maxPages: 100,

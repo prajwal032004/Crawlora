@@ -152,7 +152,7 @@ export function auditToSarif(audit: AuditResult): string {
       version: "2.1.0",
       runs: [
         {
-          tool: { driver: { name: "SiteLens", informationUri: "https://github.com/sitelens/sitelens", rules: rules.map((f) => ({ id: f.ruleId, shortDescription: { text: f.title }, fullDescription: { text: f.explanation }, help: { text: `${f.fix}\nVerify: ${f.verify}` }, helpUri: f.docs })) } },
+          tool: { driver: { name: "SiteLens", informationUri: "https://github.com/prajwal032004/Crawlora", rules: rules.map((f) => ({ id: f.ruleId, shortDescription: { text: f.title }, fullDescription: { text: f.explanation }, help: { text: `${f.fix}\nVerify: ${f.verify}` }, helpUri: f.docs })) } },
           results: audit.findings.map((f) => ({
             ruleId: f.ruleId,
             level: level(f.severity),

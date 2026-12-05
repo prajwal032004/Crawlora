@@ -16,7 +16,6 @@ export const metadata: Metadata = {
   title: { default: `${site.name} — ${site.tagline}`, template: `%s · ${site.name}` },
   description: site.description,
   applicationName: site.name,
-  keywords: [...site.keywords],
   authors: [{ name: `${site.name} contributors` }],
   creator: site.name,
   category: "technology",
@@ -29,13 +28,13 @@ export const metadata: Metadata = {
     url: "/",
     title: `${site.name} — ${site.tagline}`,
     description: site.shortDescription,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${site.name} — ${site.headline}`, type: "image/png" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${site.name} — ${site.headline}`, type: "image/jpeg" }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} — ${site.tagline}`,
     description: site.shortDescription,
-    images: [{ url: "/og.png", alt: `${site.name} — ${site.headline}` }],
+    images: [{ url: "/og.jpg", alt: `${site.name} — ${site.headline}` }],
   },
   icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }], apple: "/apple-icon.png" },
 };

@@ -38,5 +38,5 @@ export function failedResult(url: string, error: string, timingMs = 0): FetchRes
   };
 }
 
-export const DEFAULT_USER_AGENT = "Mozilla/5.0 (compatible; SiteLensBot/0.1; +https://github.com/sitelens/sitelens)";
+export const DEFAULT_USER_AGENT = "Mozilla/5.0 (compatible; SiteLensBot/0.1; +https://github.com/prajwal032004/Crawlora)";
 export const ROBOTS_TOKEN = "SiteLensBot";

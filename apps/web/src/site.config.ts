@@ -5,7 +5,7 @@
  * - Once the site is live, put its address in `productionUrl`. Until then, on Vercel the URL is
  *   detected automatically from Vercel's built-in system variables; locally it is http://localhost:3000.
  */
-const productionUrl: string = ""; // e.g. "https://crawlora.vercel.app" — set after deployment
+const productionUrl: string = "https://crawlora-website.vercel.app";
 
 function resolveUrl(): string {
   if (productionUrl) return productionUrl.replace(/\/+$/, "");
@@ -18,7 +18,9 @@ export const site = {
   name: "Crawlora",
   tagline: "Free AI SEO audit & website checker",
   headline: "Enter a URL. Understand everything. Fix everything.",
-  description:
+  /** Meta description: kept under ~155 characters so search results don't truncate it. */
+  description: "Free open-source SEO audit tool: crawl any site, find technical SEO, schema, speed and accessibility issues, and fix them with a local AI. No sign-up.",
+  longDescription:
     "Crawlora is a free, open-source SEO audit tool and website checker. Crawl any site to find technical SEO, Open Graph, structured data, Core Web Vitals, accessibility, security and AI-search issues — with fixes and a private local AI assistant. No API keys, no sign-up.",
   shortDescription: "Free open-source SEO audit, website crawler and AI fix assistant. No API keys, no sign-up.",
   keywords: [
@@ -39,6 +41,6 @@ export const site = {
     "open source SEO",
   ],
   url: resolveUrl(),
-  repo: "", // e.g. "https://github.com/you/crawlora" — optional, added to JSON-LD when set
+  repo: "https://github.com/prajwal032004/Crawlora",
   locale: "en_US",
 } as const;

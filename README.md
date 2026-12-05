@@ -38,7 +38,7 @@ Every finding includes the **affected URL, severity, explanation, evidence, sugg
 ## Quick start
 
 ```bash
-git clone https://github.com/sitelens/sitelens && cd sitelens
+git clone https://github.com/prajwal032004/Crawlora.git && cd Crawlora
 npm install
 npm run dev            # → http://localhost:3000
 ```
@@ -135,7 +135,7 @@ Tools: `audit_site`, `get_findings`, `audit_page`, `generate_fixes`.
 ## GitHub Action — SEO regression checks
 
 ```yaml
-- uses: sitelens/sitelens@v0
+- uses: prajwal032004/Crawlora@main
   with:
     url: https://preview.example.com
     baseline: baseline/sitelens-example.com.json
@@ -161,7 +161,7 @@ Import the repo, set the root directory to `apps/web`. Pages are static; `/api/f
 
 ### Brand assets
 
-`public/og.png` and the PNG icons are rendered from HTML with the real brand fonts:
+`public/og.jpg` and the PNG icons are rendered from HTML with the real brand fonts:
 
 ```bash
 node apps/web/scripts/generate-brand-assets.mjs   # re-run after changing the name in site.config.ts

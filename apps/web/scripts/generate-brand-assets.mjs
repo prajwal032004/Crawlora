@@ -4,7 +4,7 @@
  *
  *   node apps/web/scripts/generate-brand-assets.mjs
  *
- * Outputs (apps/web/public): og.png (1200×630), apple-icon.png (180), icon-192.png, icon-512.png.
+ * Outputs (apps/web/public): og.jpg (1200×630), apple-icon.png (180), icon-192.png, icon-512.png.
  * The brand name is read from src/site.config.ts so a rename only needs one edit + a re-run.
  * Requires a Chromium for Playwright: `npx playwright install chromium`.
  */
@@ -115,8 +115,9 @@ try {
   await page.evaluate(() => document.fonts.ready);
   const chewy = await page.evaluate(() => document.fonts.check('66px "Chewy"'));
   if (!chewy) console.warn("⚠ Chewy did not load (offline?) — headline uses a fallback font.");
-  writeFileSync(join(pub, "og.png"), await page.screenshot({ type: "png" }));
-  console.log("✓ og.png 1200×630");
+  // JPEG keeps the share image small (~100 KB) while staying compatible with every social platform.
+  writeFileSync(join(pub, "og.jpg"), await page.screenshot({ type: "jpeg", quality: 86 }));
+  console.log("✓ og.jpg 1200×630");
 
   for (const [file, size] of [["apple-icon.png", 180], ["icon-192.png", 192], ["icon-512.png", 512]]) {
     const p = await browser.newPage({ viewport: { width: size, height: size } });

@@ -16,8 +16,6 @@ export const metadata: Metadata = {
   title: { default: `${site.name} — ${site.tagline}`, template: `%s · ${site.name}` },
   description: site.description,
   applicationName: site.name,
-  authors: [{ name: `${site.name} contributors` }],
-  creator: site.name,
   category: "technology",
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: {
@@ -36,6 +34,8 @@ export const metadata: Metadata = {
   },
   icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }], apple: "/apple-icon.png" },
   verification: { google: site.verification.google },
+  authors: [{ name: site.author, url: site.authorUrl }],
+  creator: site.author,
 };
 
 export const viewport: Viewport = {

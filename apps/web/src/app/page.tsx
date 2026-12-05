@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import {
-  Accessibility, Braces, Lightbulb, FileCode2, Gauge, GitCompare, Image as ImageIcon, KeyRound, Languages, Network, ScanSearch, Server, Share2, ShieldCheck, Sparkles, Terminal, Type, Wand2,
+  Accessibility, Braces, Lightbulb, FileCode2, Gauge, GitCompare, Image as ImageIcon, KeyRound, Languages, Network, ScanSearch, Server, Share2, ShieldCheck, Sparkles, Star, GitFork, Terminal, Type, Wand2,
 } from "lucide-react";
 import { UrlForm } from "@/components/url-form";
 import { MarkedPage } from "@/components/home/marked-page";
@@ -304,12 +304,37 @@ npx sitelens mcp`}
         </div>
       </section>
 
+      <section className="mx-auto max-w-[1100px] px-4 pb-24 sm:px-6" aria-labelledby="star-heading">
+        <div className="card relative overflow-hidden p-8 text-center sm:p-12">
+          <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent/10 blur-3xl" />
+          <p className="scribble rotate-[-2deg] text-xl text-accent sm:text-2xl">psst, it&apos;s free because of people like you</p>
+          <h2 id="star-heading" className="display mx-auto mt-3 max-w-2xl text-[32px] leading-tight text-fg sm:text-[44px]">
+            Like {site.name}? Give it a <span className="doodle text-accent">star</span> on GitHub
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-muted">
+            A star helps other people find it. Fork it to run your own copy, add audit rules or send a pull request — every contribution is welcome.
+          </p>
+          <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a href={site.repo} target="_blank" rel="noreferrer" className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-fg px-5 text-sm font-semibold text-bg transition hover:opacity-90 sm:w-auto">
+              <Star className="h-4 w-4" /> Star on GitHub
+            </a>
+            <a href={`${site.repo}/fork`} target="_blank" rel="noreferrer" className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-line-strong px-5 text-sm font-semibold text-fg transition hover:bg-sunken sm:w-auto">
+              <GitFork className="h-4 w-4" /> Fork the repo
+            </a>
+          </div>
+        </div>
+      </section>
+
       <footer className="border-t border-line">
         <div className="mx-auto grid max-w-[1100px] gap-8 px-4 py-10 text-[13px] text-muted sm:px-6 md:grid-cols-[1fr_auto] md:items-end">
           <div>
             <span className="font-brandmark text-3xl text-fg">{site.name}</span>
             <p className="scribble mt-1 text-xl">built in the open, checked by hand</p>
             <p className="mt-3 max-w-md">Open source · MIT · Privacy-first. Audits are stored only in your browser (IndexedDB).</p>
+            <p className="mt-4 flex items-baseline gap-2 text-[15px] text-fg">
+              Made by <a href={site.authorUrl} target="_blank" rel="noreferrer author" className="font-brandmark text-[30px] text-accent transition hover:opacity-80">Prajwal</a>
+              <a href={site.repo} target="_blank" rel="noreferrer" className="ml-2 inline-flex items-center gap-1 text-[13px] text-muted hover:text-fg"><Star className="h-3.5 w-3.5" /> star it</a>
+            </p>
           </div>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href="/compare" className="hover:text-fg">Compare</Link>

@@ -42,6 +42,8 @@ export const site = {
   ],
   url: resolveUrl(),
   repo: "https://github.com/prajwal032004/Crawlora",
+  author: "Prajwal",
+  authorUrl: "https://github.com/prajwal032004",
   locale: "en_US",
   /** Search engine ownership verification tokens (Google Search Console). */
   verification: { google: "N5z16EW8tGD83J0Mc6vgz1sFqCllk7oVyvOQSNYjanU" },

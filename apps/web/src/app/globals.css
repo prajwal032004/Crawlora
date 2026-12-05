@@ -31,9 +31,9 @@
   /* Centralised font roles */
   --font-ui: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-code: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-brand: "MyCustomFont", "Chewy", var(--font-ui);
-  --font-display: "Chewy", var(--font-ui);
-  --font-doodle: "Rubik Doodle Shadow", "Chewy", var(--font-ui);
+  --font-brand: "MyCustomFont", var(--font-chewy), "Chewy", var(--font-ui);
+  --font-display: var(--font-chewy), "Chewy", var(--font-ui);
+  --font-doodle: var(--font-rubik-doodle), "Rubik Doodle Shadow", var(--font-chewy), var(--font-ui);
 
   /* Light theme */
   --bg: oklch(0.985 0.002 260);
@@ -220,4 +220,18 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ── Loading feedback ───────────────────────────────────────── */
+@keyframes fade-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+.fade-in { animation: fade-in 220ms ease-out both; }
+@keyframes shine { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.progress-shine { position: relative; overflow: hidden; }
+.progress-shine::after {
+  content: ""; position: absolute; inset: 0; width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
+  animation: shine 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-in, .progress-shine::after { animation: none; }
 }

@@ -1,5 +1,5 @@
 "use client";
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useDeferredValue, useMemo, useState } from "react";
 import { getCoreRowModel, getExpandedRowModel, getSortedRowModel, useReactTable, flexRender, type ColumnDef, type SortingState } from "@tanstack/react-table";
 import { ChevronDown, ChevronRight, ExternalLink, Search } from "lucide-react";
 import { CATEGORY_LABELS, SEVERITIES, type AuditResult, type Category, type Finding, type Severity } from "@sitelens/core";
@@ -15,6 +15,7 @@ interface Group {
   findings: Finding[];
 }
 
+const NO_RULES: string[] = [];
 const SEV_RANK: Record<Severity, number> = { critical: 0, high: 1, medium: 2, low: 3, info: 4 };
 
 export function IssuesPanel({
@@ -22,7 +23,7 @@ export function IssuesPanel({
   categories,
   title,
   initialQuery = "",
-  extraRules = [],
+  extraRules = NO_RULES,
   schemaInventory = false,
 }: {
   audit: AuditResult;
@@ -33,6 +34,7 @@ export function IssuesPanel({
   schemaInventory?: boolean;
 }) {
   const [q, setQ] = useState(initialQuery);
+  const query = useDeferredValue(q.trim().toLowerCase());
   const [sev, setSev] = useState<Set<Severity>>(new Set(SEVERITIES));
   const [cat, setCat] = useState<Category | "all">("all");
   const [sorting, setSorting] = useState<SortingState>([]);
@@ -43,9 +45,9 @@ export function IssuesPanel({
     for (const f of scoped) {
       if (!sev.has(f.severity)) continue;
       if (cat !== "all" && f.category !== cat) continue;
-      if (q) {
+      if (query) {
         const hay = `${f.title} ${f.url} ${f.ruleId} ${f.evidence.map((e) => e.value).join(" ")}`.toLowerCase();
-        if (!hay.includes(q.toLowerCase())) continue;
+        if (!hay.includes(query)) continue;
       }
       const key = `${f.ruleId}|${f.title}`;
       const g = m.get(key) ?? { key, title: f.title, ruleId: f.ruleId, severity: f.severity, category: f.category, findings: [] };
@@ -54,7 +56,7 @@ export function IssuesPanel({
       m.set(key, g);
     }
     return [...m.values()].sort((a, b) => SEV_RANK[a.severity] - SEV_RANK[b.severity] || b.findings.length - a.findings.length);
-  }, [scoped, sev, cat, q]);
+  }, [scoped, sev, cat, query]);
 
   const columns = useMemo<ColumnDef<Group>[]>(
     () => [

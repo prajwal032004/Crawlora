@@ -258,3 +258,30 @@ export function Select({ value, onChange, options, className, id }: { value: str
     </select>
   );
 }
+
+/** Branded spinner: a lens ring with a sweeping accent arc. */
+export function Spinner({ className, label = "Loading" }: { className?: string; label?: string }) {
+  return (
+    <span role="status" aria-label={label} className={cn("inline-block h-5 w-5", className)}>
+      <svg viewBox="0 0 24 24" className="h-full w-full animate-spin [animation-duration:900ms]" fill="none">
+        <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeOpacity="0.18" strokeWidth="2.5" />
+        <path d="M21.5 12a9.5 9.5 0 0 0-9.5-9.5" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" />
+      </svg>
+    </span>
+  );
+}
+
+/** Full-area loader with a short message, used for route and tab transitions. */
+export function PageLoader({ message = "Loading…", className }: { message?: string; className?: string }) {
+  return (
+    <div className={cn("flex min-h-[40vh] flex-col items-center justify-center gap-3 text-sm text-muted", className)}>
+      <Spinner className="h-8 w-8 text-fg" />
+      <span className="animate-pulse">{message}</span>
+    </div>
+  );
+}
+
+/** Skeleton block for content that is still loading. */
+export function Skeleton({ className }: { className?: string }) {
+  return <div className={cn("animate-pulse rounded-lg bg-sunken", className)} aria-hidden />;
+}

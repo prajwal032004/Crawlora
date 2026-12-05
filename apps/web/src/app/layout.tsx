@@ -1,10 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import { Chewy, Rubik_Doodle_Shadow } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/site.config";
 import "./globals.css";
+
+// Self-hosted at build time by next/font: no render-blocking request to Google, no layout shift.
+const chewy = Chewy({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-chewy" });
+const doodle = Rubik_Doodle_Shadow({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-rubik-doodle", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -44,12 +49,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable} ${chewy.variable} ${doodle.variable}`}>
       <head>
-        {/* Google Fonts: Chewy (display accents) + Rubik Doodle Shadow (rare decoration) */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&family=Rubik+Doodle+Shadow&display=swap" />
         {/* Preload the custom handwritten face used in the header wordmark */}
         <link rel="preload" href="/fonts/MyCustomFont.woff" as="font" type="font/woff" crossOrigin="anonymous" />
       </head>

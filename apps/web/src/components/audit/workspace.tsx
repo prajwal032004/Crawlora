@@ -1,11 +1,14 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useDeferredValue, useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AlertTriangle, Bot, Braces, Download, FileText, Gauge, Globe, LayoutDashboard, Network, RefreshCw, ScanSearch, Share2, ShieldCheck, Sparkles, Accessibility, Wand2, Image as ImageIcon } from "lucide-react";
 import { db } from "@/lib/db";
 import { useAudit } from "@/lib/store";
 import { useStartAudit } from "@/lib/use-run";
-import { Badge, Button, EmptyState, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/primitives";
+import { Badge, Button, EmptyState, PageLoader, Spinner, Tabs, TabsList, TabsTrigger } from "@/components/ui/primitives";
+import { useBusyProgress } from "@/components/route-progress";
+import { ImagesPanel } from "./images";
 import { UrlForm } from "@/components/url-form";
 import { timeAgo } from "@/lib/utils";
 import { LiveProgress } from "./live-progress";
@@ -14,15 +17,17 @@ import { IssuesPanel } from "./issues";
 import { PagesTable } from "./pages-table";
 import { SocialPanel } from "./social";
 import { KeywordsPanel } from "./keywords";
-import { StructurePanel } from "./structure";
 import { PerformancePanel } from "./performance";
 import { AccessibilityPanel } from "./accessibility";
 import { SecurityPanel } from "./security";
 import { AiReadinessPanel } from "./ai-readiness";
-import { FixesPanel } from "./fixes";
-import { CopilotPanel } from "./copilot";
 import { ExportPanel } from "./export";
 import { ENGINE_INFO, type EngineKind } from "@/lib/fetchers";
+
+// Heavier panels (charts, code generators, local AI) load on first open.
+const StructurePanel = dynamic(() => import("./structure").then((m) => m.StructurePanel), { loading: () => <PageLoader message="Loading structure…" /> });
+const FixesPanel = dynamic(() => import("./fixes").then((m) => m.FixesPanel), { loading: () => <PageLoader message="Preparing fixes…" /> });
+const CopilotPanel = dynamic(() => import("./copilot").then((m) => m.CopilotPanel), { loading: () => <PageLoader message="Loading Copilot…" /> });
 
 const TABS = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
@@ -48,7 +53,14 @@ export function AuditWorkspace() {
   const { status, audit, error, url, set } = useAudit();
   const start = useStartAudit();
   const id = params.get("id");
-  const tab = params.get("tab") ?? "overview";
+  const paramTab = params.get("tab") ?? "overview";
+  // Local tab state switches instantly; the URL is updated without a server round-trip.
+  const [tab, setTabState] = useState(paramTab);
+  useEffect(() => setTabState(paramTab), [paramTab]);
+  // Render heavy panels in the background: the trigger highlights at once, content follows.
+  const shownTab = useDeferredValue(tab);
+  const switching = tab !== shownTab;
+  useBusyProgress(switching);
   const [loading, setLoading] = useState(false);
   const [notFound, setNotFound] = useState(false);
 
@@ -76,10 +88,11 @@ export function AuditWorkspace() {
   }, [id, audit, status, router]);
 
   const setTab = (t: string) => {
-    const sp = new URLSearchParams(params.toString());
+    setTabState(t);
+    const sp = new URLSearchParams(window.location.search);
     sp.set("tab", t);
     sp.delete("q");
-    router.replace(`/audit?${sp.toString()}`, { scroll: false });
+    window.history.replaceState(window.history.state, "", `/audit?${sp.toString()}`);
   };
 
   if (status === "running") return <LiveProgress />;
@@ -106,7 +119,7 @@ export function AuditWorkspace() {
     );
 
   if (!audit) {
-    if (loading) return <div className="mx-auto max-w-[1400px] px-6 py-16 text-sm text-muted">Loading audit…</div>;
+    if (loading) return <PageLoader message="Loading audit…" />;
     return (
       <div className="mx-auto max-w-2xl px-4 py-16">
         <EmptyState
@@ -162,54 +175,56 @@ export function AuditWorkspace() {
             ))}
           </TabsList>
         </div>
-        <div className="pt-6">
-          <TabsContent value="overview">
-            <Overview audit={audit} onNavigate={setTab} />
-          </TabsContent>
-          <TabsContent value="issues">
-            <IssuesPanel audit={audit} initialQuery={params.get("q") ?? ""} />
-          </TabsContent>
-          <TabsContent value="pages">
-            <PagesTable audit={audit} />
-          </TabsContent>
-          <TabsContent value="structure">
-            <StructurePanel audit={audit} />
-          </TabsContent>
-          <TabsContent value="social">
-            <SocialPanel audit={audit} />
-          </TabsContent>
-          <TabsContent value="images">
-            <IssuesPanel audit={audit} categories={["images"]} title="Image SEO" extraRules={["images/dimensions", "images/lazy-loading", "images/lcp-lazy"]} />
-          </TabsContent>
-          <TabsContent value="content">
-            <KeywordsPanel audit={audit} />
-          </TabsContent>
-          <TabsContent value="schema">
-            <IssuesPanel audit={audit} categories={["structured-data"]} title="Structured data" schemaInventory />
-          </TabsContent>
-          <TabsContent value="performance">
-            <PerformancePanel audit={audit} />
-          </TabsContent>
-          <TabsContent value="accessibility">
-            <AccessibilityPanel audit={audit} />
-          </TabsContent>
-          <TabsContent value="security">
-            <SecurityPanel audit={audit} />
-          </TabsContent>
-          <TabsContent value="ai">
-            <AiReadinessPanel audit={audit} />
-          </TabsContent>
-          <TabsContent value="fixes">
-            <FixesPanel audit={audit} />
-          </TabsContent>
-          <TabsContent value="copilot">
-            <CopilotPanel audit={audit} />
-          </TabsContent>
-          <TabsContent value="export">
-            <ExportPanel audit={audit} />
-          </TabsContent>
+        <div className="relative pt-6" role="tabpanel" aria-busy={switching}>
+          {switching && (
+            <div className="pointer-events-none absolute inset-x-0 top-6 z-20 flex justify-center">
+              <span className="flex items-center gap-2 rounded-full border border-line bg-elev px-3 py-1.5 text-[12px] text-muted shadow-card">
+                <Spinner className="h-3.5 w-3.5" /> Loading {TABS.find((x) => x.id === tab)?.label ?? ""}…
+              </span>
+            </div>
+          )}
+          <div className={switching ? "opacity-60 transition-opacity" : "transition-opacity"}>
+            <Panel tab={shownTab} audit={audit} query={params.get("q") ?? ""} onNavigate={setTab} />
+          </div>
         </div>
       </Tabs>
     </div>
   );
+}
+
+const SCHEMA_CATS = ["structured-data"] as const;
+
+function Panel({ tab, audit, query, onNavigate }: { tab: string; audit: NonNullable<ReturnType<typeof useAudit.getState>["audit"]>; query: string; onNavigate: (t: string) => void }) {
+  switch (tab) {
+    case "issues":
+      return <IssuesPanel audit={audit} initialQuery={query} />;
+    case "pages":
+      return <PagesTable audit={audit} />;
+    case "structure":
+      return <StructurePanel audit={audit} />;
+    case "social":
+      return <SocialPanel audit={audit} />;
+    case "images":
+      return <ImagesPanel audit={audit} />;
+    case "content":
+      return <KeywordsPanel audit={audit} />;
+    case "schema":
+      return <IssuesPanel audit={audit} categories={[...SCHEMA_CATS]} title="Structured data" schemaInventory />;
+    case "performance":
+      return <PerformancePanel audit={audit} />;
+    case "accessibility":
+      return <AccessibilityPanel audit={audit} />;
+    case "security":
+      return <SecurityPanel audit={audit} />;
+    case "ai":
+      return <AiReadinessPanel audit={audit} />;
+    case "fixes":
+      return <FixesPanel audit={audit} />;
+    case "copilot":
+      return <CopilotPanel audit={audit} />;
+    case "export":
+      return <ExportPanel audit={audit} />;
+    default:
+      return <Overview audit={audit} onNavigate={onNavigate} />;
+  }
 }

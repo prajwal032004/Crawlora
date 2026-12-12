@@ -5,6 +5,7 @@
 ## Pages
 - [Home — run an SEO audit](https://crawlora-website.vercel.app/): enter a URL to crawl and audit a website
 - [Compare competitors](https://crawlora-website.vercel.app/compare): compare SEO of up to five websites side by side
+- [Video tour with transcript](https://crawlora-website.vercel.app/tour): a three-minute free SEO audit of a real website, chapter by chapter
 
 ## Key facts
 - Never fabricates keyword volumes, backlinks, rankings or speed scores; measurements come from Lighthouse, PageSpeed Insights, axe-core and DNS and are labelled with their source.

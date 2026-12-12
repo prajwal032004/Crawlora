@@ -33,7 +33,10 @@ const config: NextConfig = {
   reactStrictMode: true,
   transpilePackages: ["@sitelens/core"],
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/tour/:file+", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] },
+    ];
   },
 };
 

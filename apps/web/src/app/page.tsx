@@ -76,17 +76,6 @@ function JsonLd() {
         ...(site.repo ? { codeRepository: site.repo } : {}),
       },
       {
-        "@type": "VideoObject",
-        "@id": `${site.url}/#tour`,
-        name: `${site.name} tour: auditing a real website`,
-        description: `A three-minute narrated tour of every ${site.name} tab and tool, using a real website audit.`,
-        thumbnailUrl: `${site.url}/tour/poster.jpg`,
-        contentUrl: `${site.url}/tour/crawlora-seo-audit-tour.mp4`,
-        uploadDate: "2026-12-12T00:00:00+05:30",
-        duration: "PT3M3S",
-        publisher: { "@id": `${site.url}/#organization` },
-      },
-      {
         "@type": "FAQPage",
         "@id": `${site.url}/#faq`,
         mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
@@ -196,7 +185,7 @@ export default function Home() {
         <div className="mb-8 max-w-2xl">
           <p className="scribble text-xl text-accent sm:text-2xl">grab a coffee, it&apos;s three minutes</p>
           <h2 id="tour-heading" className="display mt-1 text-[34px] leading-tight text-fg sm:text-5xl">Watch it audit a real site.</h2>
-          <p className="mt-3 text-muted">Every tab and tool, shown on a real portfolio with its real results. Pick a chapter to jump straight to it.</p>
+          <p className="mt-3 text-muted">Every tab and tool, shown on a real portfolio with its real results. Pick a chapter to jump straight to it, or <Link href="/tour" className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent">read the transcript</Link>.</p>
         </div>
         <Tour />
       </section>
@@ -384,6 +373,7 @@ npx sitelens mcp`}
             </p>
           </div>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="/tour" className="hover:text-fg">Video tour</Link>
             <Link href="/compare" className="hover:text-fg">Compare</Link>
             <Link href="/history" className="hover:text-fg">History</Link>
             <Link href="/settings" className="hover:text-fg">Settings</Link>

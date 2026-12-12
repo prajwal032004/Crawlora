@@ -13,6 +13,7 @@ const NAV = [
   { href: "/compare", label: "Compare" },
   { href: "/history", label: "History" },
   { href: "/settings", label: "Settings" },
+  { href: "/tour", label: "Tour" },
 ];
 
 export function SiteHeader() {

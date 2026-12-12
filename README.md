@@ -35,6 +35,11 @@ Every finding includes the **affected URL, severity, explanation, evidence, sugg
 
 ---
 
+<p align="center">
+  <a href="https://crawlora-website.vercel.app/tour"><img alt="Watch the video: a free SEO audit of a real website in three minutes" src="apps/web/public/tour/seo-audit-video-thumbnail.jpg" width="640"></a><br>
+  <a href="https://crawlora-website.vercel.app/tour"><b>▶ Watch the 3-minute tour</b></a>
+</p>
+
 ## Quick start
 
 ```bash

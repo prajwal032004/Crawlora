@@ -51,6 +51,7 @@ export const site = {
     { name: "Postcraft Plum", url: "https://postcraft-plum.vercel.app/", icon: "/more/postcraft.svg", text: "Compose HTML emails from ready-made templates, preview them live and send from your own inbox." },
     { name: "Font Studio", url: "https://fontstudio-website.vercel.app/", icon: "/more/font-studio.svg", text: "Turn your handwriting into a real, installable font. Free, open source and no login." },
     { name: "Compress Studio", url: "https://compress-studio-pi.vercel.app/", icon: "/more/compress-studio.svg", text: "Shrink images and videos right in your browser. No upload, no sign-up, no watermark." },
+    { name: "MetaLens", url: "https://metalens-image.vercel.app/", icon: "/more/metalens.svg", text: "See the location, camera and AI data hidden in a photo, then edit or erase it. No upload." },
   ],
   locale: "en_US",
   /** Search engine ownership verification tokens (Google Search Console). */

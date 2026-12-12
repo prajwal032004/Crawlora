@@ -347,16 +347,6 @@ npx sitelens mcp`}
               </a>
             </li>
           ))}
-          <li className="bg-elev">
-            <a href={site.authorUrl} target="_blank" rel="noreferrer author" className="group flex h-full flex-col justify-center p-5 transition hover:bg-sunken focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent">
-              <span className="scribble text-xl">want to see more?</span>
-              <span className="mt-1 flex items-center justify-between gap-2 text-[15px] font-semibold text-fg">
-                Follow {site.author} on GitHub
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-subtle transition group-hover:text-accent" aria-hidden />
-              </span>
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-          </li>
         </ul>
       </section>
 

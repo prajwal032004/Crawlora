@@ -81,7 +81,7 @@ function JsonLd() {
         name: `${site.name} tour: auditing a real website`,
         description: `A three-minute narrated tour of every ${site.name} tab and tool, using a real website audit.`,
         thumbnailUrl: `${site.url}/tour/poster.jpg`,
-        contentUrl: `${site.url}/tour/crawlora-tour.mp4`,
+        contentUrl: `${site.url}/tour/crawlora-seo-audit-tour.mp4`,
         uploadDate: "2026-12-12T00:00:00+05:30",
         duration: "PT3M3S",
         publisher: { "@id": `${site.url}/#organization` },

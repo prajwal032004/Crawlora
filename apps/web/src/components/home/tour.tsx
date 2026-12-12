@@ -4,7 +4,7 @@ import { Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { site } from "@/site.config";
 
-/** Chapter starts (seconds) in public/tour/crawlora-tour.mp4. */
+/** Chapter starts (seconds) in public/tour/crawlora-seo-audit-tour.mp4. */
 const CHAPTERS = [
   { t: 0, title: "Meet Crawlora" },
   { t: 11.2, title: "Enter a URL" },
@@ -56,8 +56,8 @@ export function Tour() {
             setActive(CHAPTERS.findLastIndex((c) => now >= c.t));
           }}
         >
-          <source src="/tour/crawlora-tour.mp4" type="video/mp4" />
-          <track kind="captions" src="/tour/crawlora-tour.vtt" srcLang="en" label="English" default />
+          <source src="/tour/crawlora-seo-audit-tour.mp4" type="video/mp4" />
+          <track kind="captions" src="/tour/crawlora-seo-audit-tour.vtt" srcLang="en" label="English" default />
         </video>
         {!started && (
           <button type="button" onClick={() => playFrom()} className="group absolute inset-0 flex items-center justify-center bg-black/35 transition hover:bg-black/20 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent">

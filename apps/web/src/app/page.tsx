@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { UrlForm } from "@/components/url-form";
 import { MarkedPage } from "@/components/home/marked-page";
+import { Tour } from "@/components/home/tour";
 import { site } from "@/site.config";
 
 const FAQ = [
@@ -73,6 +74,17 @@ function JsonLd() {
         featureList: MODULES.map((m) => m.title),
         publisher: { "@id": `${site.url}/#organization` },
         ...(site.repo ? { codeRepository: site.repo } : {}),
+      },
+      {
+        "@type": "VideoObject",
+        "@id": `${site.url}/#tour`,
+        name: `${site.name} tour: auditing a real website`,
+        description: `A three-minute narrated tour of every ${site.name} tab and tool, using a real website audit.`,
+        thumbnailUrl: `${site.url}/tour/poster.jpg`,
+        contentUrl: `${site.url}/tour/crawlora-tour.mp4`,
+        uploadDate: "2026-12-12T00:00:00+05:30",
+        duration: "PT3M3S",
+        publisher: { "@id": `${site.url}/#organization` },
       },
       {
         "@type": "FAQPage",
@@ -177,6 +189,16 @@ export default function Home() {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* ── Video tour ───────────────────────────────────────── */}
+      <section className="relative mx-auto max-w-[1100px] px-4 pt-20 sm:px-6 sm:pt-24" aria-labelledby="tour-heading">
+        <div className="mb-8 max-w-2xl">
+          <p className="scribble text-xl text-accent sm:text-2xl">grab a coffee, it&apos;s three minutes</p>
+          <h2 id="tour-heading" className="display mt-1 text-[34px] leading-tight text-fg sm:text-5xl">Watch it audit a real site.</h2>
+          <p className="mt-3 text-muted">Every tab and tool, shown on a real portfolio with its real results. Pick a chapter to jump straight to it.</p>
+        </div>
+        <Tour />
       </section>
 
       {/* ── Red-pen showcase ─────────────────────────────────── */}

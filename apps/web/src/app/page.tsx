@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import {
-  Accessibility, Braces, Lightbulb, FileCode2, Gauge, GitCompare, Image as ImageIcon, KeyRound, Languages, Network, ScanSearch, Server, Share2, ShieldCheck, Sparkles, Star, GitFork, Terminal, Type, Wand2,
+  Accessibility, ArrowUpRight, Braces, Lightbulb, FileCode2, Gauge, GitCompare, Image as ImageIcon, KeyRound, Languages, Network, ScanSearch, Server, Share2, ShieldCheck, Sparkles, Star, GitFork, Terminal, Type, Wand2,
 } from "lucide-react";
 import { UrlForm } from "@/components/url-form";
 import { MarkedPage } from "@/components/home/marked-page";
@@ -323,6 +323,41 @@ npx sitelens mcp`}
             </a>
           </div>
         </div>
+      </section>
+
+      {/* ── More from the author ─────────────────────────────── */}
+      <section className="mx-auto max-w-[1100px] px-4 pb-24 sm:px-6" aria-labelledby="more-heading">
+        <p className="scribble text-xl text-accent sm:text-2xl">from the same desk</p>
+        <h2 id="more-heading" className="display mt-1 text-[34px] leading-tight text-fg sm:text-4xl">More things I&apos;ve made</h2>
+        <ul className="mt-8 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          {site.moreSites.map((s) => (
+            <li key={s.url} className="bg-elev">
+              {/* No "noreferrer": these are our own sites, so their analytics should see the visit. */}
+              <a href={s.url} target="_blank" rel="noopener" className="group flex h-full items-start gap-4 p-5 transition hover:bg-sunken focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent">
+                {/* eslint-disable-next-line @next/next/no-img-element -- tiny local SVG, nothing to optimise */}
+                <img src={s.icon} alt="" width={44} height={44} loading="lazy" decoding="async" className="h-11 w-11 shrink-0" />
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-center justify-between gap-2">
+                    <span className="text-[15px] font-semibold text-fg">{s.name}</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-subtle transition group-hover:text-accent" aria-hidden />
+                  </span>
+                  <span className="mt-1 block text-sm leading-relaxed text-muted">{s.text}</span>
+                </span>
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+          <li className="bg-elev">
+            <a href={site.authorUrl} target="_blank" rel="noreferrer author" className="group flex h-full flex-col justify-center p-5 transition hover:bg-sunken focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent">
+              <span className="scribble text-xl">want to see more?</span>
+              <span className="mt-1 flex items-center justify-between gap-2 text-[15px] font-semibold text-fg">
+                Follow {site.author} on GitHub
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-subtle transition group-hover:text-accent" aria-hidden />
+              </span>
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </li>
+        </ul>
       </section>
 
       <footer className="border-t border-line">

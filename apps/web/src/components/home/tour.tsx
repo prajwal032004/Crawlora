@@ -107,6 +107,7 @@ export function Tour() {
     const v = video.current;
     if (!v) return;
     v.volume = Math.min(1, Math.max(0, x));
+    setVolume(v.volume); // Now, not on the later volumechange event, so quick key presses add up.
     v.muted = x <= 0;
   };
   const toggleFull = () => {
